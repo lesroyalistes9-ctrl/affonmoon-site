@@ -1,0 +1,38 @@
+name: Apply site bundle
+
+# Unpacks bundle/site.tar.gz over the repository when that file is uploaded.
+on:
+  push:
+    paths:
+      - 'bundle/site.tar.gz'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site-writes
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack
+        run: |
+          mkdir -p /tmp/site
+          tar -xzf bundle/site.tar.gz -C /tmp/site
+          rm -rf /tmp/site/.github /tmp/site/.git
+          git rm -q --cached bundle/site.tar.gz
+          rm -rf bundle
+          if [ -f /tmp/site/.bundle-delete ]; then while IFS= read -r p; do [ -n "$p" ] && rm -rf -- "./$p"; done < /tmp/site/.bundle-delete; rm -f /tmp/site/.bundle-delete; fi
+          cp -a /tmp/site/. ./
+      - name: Commit
+        run: |
+          git config user.name "affonmoon-bundle"
+          git config user.email "bundle@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Apply site bundle $(date -u +%F)"
+          git push -q
