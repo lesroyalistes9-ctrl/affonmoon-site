@@ -1,6 +1,8 @@
 [build]
   command = "npm run build"
   publish = "dist"
+  # Each production deploy is billed. Skip the build when a commit only adds or removes the upload bundle.
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':(exclude)bundle'"
 
 [build.environment]
   NODE_VERSION = "22"

@@ -12,3 +12,6 @@
 
 /go/*
   X-Robots-Tag: noindex, nofollow
+
+/site.webmanifest
+  Content-Type: application/manifest+json

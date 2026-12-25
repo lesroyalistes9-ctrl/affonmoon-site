@@ -1,0 +1,13 @@
+{
+  "about": "Pages that link to affonmoon.com, or that we wrote to with a correction. Checked every day by scripts/links.mjs. States: live, asked (no link yet), lost (the link was there and is gone), gone (the page no longer exists).",
+  "checked": "2026-12-26",
+  "links": [
+    {
+      "page": "https://paper-check.xyz/papertrade-vs-moon/",
+      "target": "/fees/",
+      "how": "own site, source line with the publisher named",
+      "since": "2026-12-26",
+      "state": "asked"
+    }
+  ]
+}

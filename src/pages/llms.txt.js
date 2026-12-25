@@ -17,7 +17,7 @@ export function GET() {
     '',
     '## Data',
     '',
-    `- [All facts and fee readings as JSON](${site.url}/data/moon.json)`,
+    `- [All facts and fee readings as JSON](${site.url}/data/moon.json): free to reuse with credit to AffOnMoon (CC BY 4.0)`,
     `- [Change log as JSON](${site.url}/data/changelog.json)`,
     `- [Full text of every page](${site.url}/llms-full.txt)`,
     '',

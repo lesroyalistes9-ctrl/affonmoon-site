@@ -207,3 +207,10 @@ if (!DRY) {
 }
 console.log(`\n${ok} page(s) read, ${failed} skipped, ${fresh.length} change(s) logged.`);
 if (DRY && entries.length) console.log(JSON.stringify(entries, null, 1));
+
+// 5. Pages that link to this site, or were asked to (see scripts/links.mjs). A failure here never fails the daily check.
+try {
+  console.log(execFileSync('node', [join(ROOT, 'scripts', 'links.mjs'), ...(DRY ? ['--dry'] : [])], { encoding: 'utf8', timeout: 600000 }).trim());
+} catch (e) {
+  console.log('Link tracker skipped: ' + String(e.message || e).split('\n')[0]);
+}
