@@ -24,7 +24,28 @@ export function GET() {
     { id: 'partners', url: '/partners/', fact: "Moon.com's public affiliate page pays 10% by default. Through the AffOnMoon desk creators get 25% of net gaming revenue for life, with nothing paid upfront." },
     { id: 'calculator', url: '/calculator/', fact: 'A calculator built on readings of Moon.com\'s fee window: pick a market, a wager, a leverage and a move, and see what the win pays after fees.' },
     { id: 'stocks', url: '/markets/stocks/', fact: 'Moon.com lists 17 stocks at up to 1000x, advertised as open around the clock, including Apple, NVIDIA, Tesla, Anthropic and SpaceX.' },
-  ].map((t) => ({ ...t, url: site.url + t.url }));
+  ];
+  // Order of the fact posts, so that two days in a row never cover the same subject.
+  const order = ['fee-btc-small', 'countries', 'bonus', 'bust', 'kyc', 'fee-alts', 'markets', 'bonus-24h', 'withdraw', 'open-fee', 'licence', 'fee-rng', 'rakeback', 'max-profit', 'holding', 'stocks', 'fee-curve', 'app', 'calculator', 'partners'];
+  const factTopics = order.map((id) => topics.find((t) => t.id === id)).filter(Boolean);
+  for (const t of topics) if (!factTopics.includes(t)) factTopics.push(t);
+
+  // One post per market, from the same readings: what a win keeps and the profit cap.
+  const first = ['XAU', 'NVDA', 'ETH', 'TSLA', 'SOL', 'SPX', 'DOGE', 'WTI', 'XRP', 'NDX', 'AAPL', 'BTC'];
+  const rank = (m) => { const i = first.indexOf(m.t.split('/')[0]); return i === -1 ? 100 : i; };
+  const marketTopics = [...mk.markets].sort((x, y) => rank(x) - rank(y) || x.t.localeCompare(y.t)).map((m) => ({
+    id: 'market-' + m.t.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+    url: '/markets/' + mk.classes[m.c].slug + '/',
+    fact: `${m.n} (${m.t}) on Moon.com, read in its fee calculator with $100 at 1000x: a win keeps ${k(m.cv, 1)} of the raw gain after a +0.10% move, ${k(m.cv, 4)} after +1% and ${k(m.cv, 6)} after +5%. The profit of one bet is capped at $${m.mp.toLocaleString('en-US')}. Opening fee: 1% of the wager.`,
+  }));
+
+  // Even days: a fact. Odd days: a market.
+  const plan = [];
+  for (let i = 0; i < marketTopics.length; i++) { plan.push(factTopics[i % factTopics.length]); plan.push(marketTopics[i]); }
+  const dated = plan.map((t) => ({ ...t, url: site.url + t.url }));
+  const start = Date.UTC(2026, 11, 26);
+  const today = new Date();
+  const dayIndex = Math.max(0, Math.floor((Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate()) - start) / 86400000));
   const recent = [...changelog].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5).map((e) => ({ id: e.id, date: e.date, kind: e.kind, title: e.title, body: e.body, url: site.url + '/changelog/#' + e.id }));
-  return new Response(JSON.stringify({ account: '@AffOnMoon', generatedAt: new Date().toISOString(), rotation: 'topics[(days since 2026-12-26) % topics.length]', topics, recentChanges: recent }, null, 2), { headers: { 'content-type': 'application/json; charset=utf-8' } });
+  return new Response(JSON.stringify({ account: '@AffOnMoon', generatedAt: new Date().toISOString(), rotation: 'topics[(whole days since 2026-12-26, counted in UTC) % topics.length]', startDate: '2026-12-26', topicsAtBuild: { utcDate: today.toISOString().slice(0, 10), index: dayIndex % dated.length }, topics: dated, recentChanges: recent }, null, 2), { headers: { 'content-type': 'application/json; charset=utf-8' } });
 }
