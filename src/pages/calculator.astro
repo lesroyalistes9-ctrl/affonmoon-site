@@ -1,0 +1,140 @@
+---
+import Base from '../layouts/Base.astro';
+import Offer from '../components/Offer.astro';
+import Sources from '../components/Sources.astro';
+import Faq from '../components/Faq.astro';
+import { faqLd, articleLd } from '../content/index.js';
+import { site, mk, facts, readings } from '../lib/site.js';
+
+const path = '/calculator/';
+const title = 'Moon.com calculator: payout after fees, bust price, bonus unlock';
+const description = 'Three Moon.com calculators built on readings of Moon\'s own fee window: what a win pays after fees on any of 49 markets, your bust price, and the bonus profit target.';
+const faq = [
+  { q: 'How accurate is this Moon.com calculator?', a: 'At the eight price moves we read in Moon\'s fee window the payout is exact for the reading date. Between them it is interpolated, so treat it as an estimate. Moon\'s own Fees window is the reference before you bet.' },
+  { q: 'How do I calculate my liquidation price on Moon?', a: 'Divide 100% by your leverage to get the distance. Going Up, the liquidation price is the entry price minus that percentage. Going Down, it is the entry price plus it.' },
+  { q: 'How much profit do I need to unlock the Moon deposit bonus?', a: '1.5 times your deposit. A $200 deposit gets a $200 bonus and unlocks at $300 of profit.' },
+];
+const data = { moves: mk.moves, curves: Object.fromEntries(Object.entries(mk.curves).map(([k, v]) => [k, v.pnl])), markets: mk.markets.map((m) => [m.t, m.n, m.cv, m.mp]), bonus: facts.bonus };
+---
+
+<Base title={title} description={description} path={path} updated={mk.readAt} crumbs={[{ name: 'Calculator', path }]} jsonld={[articleLd({ title, description, path, updated: mk.readAt }, site), faqLd(faq)]}>
+  <h1>Moon.com calculators</h1>
+  <p class="lede">Work out a bet before you place it: what a win pays once Moon has taken its fee, where the bet busts, and what the deposit bonus asks of you.</p>
+  <p class="checked">Built on Moon's fee window as read on {readings}</p>
+
+  <section class="tool" id="payout" aria-labelledby="t1">
+    <h3 id="t1">What a win pays after fees</h3>
+    <div class="row">
+      <label>Market <select id="c-market"></select></label>
+      <label>Wager ($) <input id="c-wager" type="number" min="1" step="1" value="100" inputmode="decimal" /></label>
+      <label>Leverage (1 to 1000) <input id="c-lev" type="number" min="1" max="1000" step="1" value="1000" inputmode="numeric" /></label>
+      <label>Price move in your favour (%) <input id="c-move" type="number" min="0.01" max="10" step="0.01" value="0.1" inputmode="decimal" /></label>
+    </div>
+    <div class="out" aria-live="polite">
+      <div><span>Raw gain</span><output id="o-raw"></output></div>
+      <div><span>Paid out after Moon's fee</span><output id="o-pay" class="up"></output></div>
+      <div><span>Share kept</span><output id="o-kept"></output></div>
+      <div><span>Opening fee, charged either way</span><output id="o-open"></output></div>
+      <div><span>Bust if the price moves against you by</span><output id="o-bust"></output></div>
+    </div>
+    <p class="small" id="o-note"></p>
+  </section>
+
+  <section class="tool" id="bust" aria-labelledby="t2">
+    <h3 id="t2">Bust price</h3>
+    <div class="row">
+      <label>Entry price <input id="b-entry" type="number" min="0" step="any" value="50000" inputmode="decimal" /></label>
+      <label>Leverage <input id="b-lev" type="number" min="1" max="1000" step="1" value="1000" inputmode="numeric" /></label>
+      <label>Direction <select id="b-dir"><option value="up">Up</option><option value="down">Down</option></select></label>
+    </div>
+    <div class="out" aria-live="polite">
+      <div><span>Liquidation price</span><output id="o-liq"></output></div>
+      <div><span>Distance from entry</span><output id="o-dist"></output></div>
+    </div>
+    <p class="small">Moon closes a bet when its loss equals the wager. We checked the rule in the bet panel at 100x: the liquidation price sat exactly 1.00% from entry. The terms say a bust can execute at a worse price than displayed.</p>
+  </section>
+
+  <section class="tool" id="bonus" aria-labelledby="t3">
+    <h3 id="t3">Deposit bonus: what unlocks it</h3>
+    <div class="row">
+      <label>First deposit ($1 to $500) <input id="d-dep" type="number" min="1" max="500" step="1" value="100" inputmode="decimal" /></label>
+    </div>
+    <div class="out" aria-live="polite">
+      <div><span>Bonus added</span><output id="o-bonus"></output></div>
+      <div><span>Starting balance</span><output id="o-start"></output></div>
+      <div><span>Largest single bet</span><output id="o-maxbet"></output></div>
+      <div><span>Profit needed to unlock</span><output id="o-target"></output></div>
+      <div><span>Balance at unlock</span><output id="o-unlock"></output></div>
+    </div>
+    <p class="small">Terms of the partner offer: 100% of a first deposit of $1 to $500, unlocked at a profit of 1.5 times the deposit, bets capped at 25% of the deposit meanwhile. <a href="/bonus/">Full conditions</a>.</p>
+  </section>
+
+  <h2>How the payout is computed</h2>
+  <ul>
+    <li>Raw gain = wager x leverage x price move.</li>
+    <li>The share kept comes from our readings of Moon's fee window at 0.05%, 0.10%, 0.25%, 0.50%, 1%, 2%, 5% and 10%. Between two readings the share is interpolated. Below 0.05% we use the 0.05% share, which flatters the result.</li>
+    <li>The payout is capped at the market's max profit.</li>
+    <li>In our readings the share kept did not depend on the wager or on the leverage, only on the market and the size of the move.</li>
+  </ul>
+  <p>Nothing you type leaves your browser. The readings behind the tool are on the <a href="/fees/">fees page</a>.</p>
+
+  <Offer />
+  <Faq items={faq} />
+  <Sources ids={['calc', 'help-leverage', 'partner-post', 'tos']} />
+
+  <script type="application/json" id="calc-data" set:html={JSON.stringify(data)} />
+  <script is:inline>
+    (function () {
+      var D = JSON.parse(document.getElementById('calc-data').textContent);
+      var $ = function (id) { return document.getElementById(id); };
+      var usd = function (n) { return (n < 0 ? '-$' : '$') + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+      var sel = $('c-market');
+      D.markets.forEach(function (m, i) { var o = document.createElement('option'); o.value = i; o.textContent = m[0] + ' (' + m[1] + ')'; if (m[0] === 'BTC') o.selected = true; sel.appendChild(o); });
+      function kept(cv, mv) {
+        var mvs = D.moves, pnl = D.curves[cv];
+        var share = mvs.map(function (m, i) { return pnl[i] / (1000 * m); });
+        if (mv <= mvs[0]) return { s: share[0], est: mv < mvs[0] };
+        if (mv >= mvs[mvs.length - 1]) return { s: share[share.length - 1], est: mv > mvs[mvs.length - 1] };
+        for (var i = 0; i < mvs.length - 1; i++) {
+          if (Math.abs(mv - mvs[i]) < 1e-9) return { s: share[i], est: false };
+          if (mv > mvs[i] && mv < mvs[i + 1]) {
+            var t = (Math.log(mv) - Math.log(mvs[i])) / (Math.log(mvs[i + 1]) - Math.log(mvs[i]));
+            return { s: share[i] + t * (share[i + 1] - share[i]), est: true };
+          }
+        }
+        return { s: share[share.length - 1], est: false };
+      }
+      function payout() {
+        var m = D.markets[+sel.value];
+        var w = Math.max(1, +$('c-wager').value || 0), l = Math.min(1000, Math.max(1, +$('c-lev').value || 1)), mv = Math.min(10, Math.max(0.01, +$('c-move').value || 0.01));
+        var raw = (w * l * mv) / 100, k = kept(m[2], mv), pay = raw * k.s, capped = pay > m[3];
+        if (capped) pay = m[3];
+        $('o-raw').textContent = usd(raw);
+        $('o-pay').textContent = '+' + usd(pay);
+        $('o-kept').textContent = ((pay / raw) * 100).toFixed(1) + '%';
+        $('o-open').textContent = usd(w * 0.01);
+        $('o-bust').textContent = (100 / l).toFixed(l >= 100 ? 2 : 1) + '%';
+        $('o-note').textContent = (capped ? 'Capped at the max profit for ' + m[0] + ', ' + usd(m[3]) + '. ' : '') + (k.est ? 'Estimate: this move sits between two of our readings.' : 'This move is one of our readings: the figure is what Moon\'s fee window showed.');
+      }
+      function bust() {
+        var e = +$('b-entry').value || 0, l = Math.min(1000, Math.max(1, +$('b-lev').value || 1)), up = $('b-dir').value === 'up';
+        var liq = e * (1 + (up ? -1 : 1) / l);
+        $('o-liq').textContent = liq.toLocaleString('en-US', { maximumFractionDigits: e < 10 ? 5 : 2 });
+        $('o-dist').textContent = (100 / l).toFixed(l >= 100 ? 2 : 1) + '% ' + (up ? 'below' : 'above');
+      }
+      function bonus() {
+        var b = D.bonus, d = Math.min(b.max, Math.max(b.min, +$('d-dep').value || b.min));
+        var bon = (d * b.pct) / 100, target = d * b.profitMultiple;
+        $('o-bonus').textContent = usd(bon);
+        $('o-start').textContent = usd(d + bon);
+        $('o-maxbet').textContent = usd((d * b.maxBetPctOfDeposit) / 100);
+        $('o-target').textContent = usd(target);
+        $('o-unlock').textContent = usd(d + bon + target);
+      }
+      ['c-market', 'c-wager', 'c-lev', 'c-move'].forEach(function (id) { $(id).addEventListener('input', payout); });
+      ['b-entry', 'b-lev', 'b-dir'].forEach(function (id) { $(id).addEventListener('input', bust); });
+      $('d-dep').addEventListener('input', bonus);
+      payout(); bust(); bonus();
+    })();
+  </script>
+</Base>

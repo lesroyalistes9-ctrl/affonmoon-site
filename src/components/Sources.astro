@@ -1,0 +1,21 @@
+---
+import { src, pagesRead } from '../lib/site.js';
+const { ids = [] } = Astro.props;
+---
+
+<section class="sources" aria-labelledby="sources-h">
+  <h2 id="sources-h">Sources</h2>
+  <p class="small">Read on {pagesRead} (UTC) unless a line says otherwise.</p>
+  <ol>
+    {
+      ids.map((id) => {
+        const s = src(id);
+        return (
+          <li>
+            <a href={s.u} rel="nofollow noopener">{s.t}</a>
+          </li>
+        );
+      })
+    }
+  </ol>
+</section>

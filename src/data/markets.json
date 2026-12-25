@@ -1,0 +1,504 @@
+{
+  "readAt": "2026-12-25",
+  "method": "Moon's own fee calculator (Fees window, ROI Fee tab), $100 wager at 1000x leverage, read in a logged-in session. Raw gain = wager x leverage x price move.",
+  "moves": [
+    0.05,
+    0.1,
+    0.25,
+    0.5,
+    1,
+    2,
+    5,
+    10
+  ],
+  "wager": 100,
+  "leverage": 1000,
+  "openFeePct": 1,
+  "curves": {
+    "A": {
+      "label": "Bitcoin group: majors, most stocks, indices, metals, oil and forex",
+      "pnl": [
+        16.48,
+        44.58,
+        148.01,
+        339.93,
+        743.18,
+        1570.36,
+        4087.87,
+        8310.68
+      ]
+    },
+    "B": {
+      "label": "Most altcoins",
+      "pnl": [
+        8.5,
+        28.33,
+        118.06,
+        303.57,
+        708.33,
+        1545.45,
+        4086.54,
+        8333.33
+      ]
+    },
+    "B2": {
+      "label": "Second altcoin group, and Palantir",
+      "pnl": [
+        10.0,
+        28.33,
+        118.06,
+        303.57,
+        708.33,
+        1545.45,
+        4086.54,
+        8333.33
+      ]
+    },
+    "N": {
+      "label": "Anthropic (ANT)",
+      "pnl": [
+        10.62,
+        34.0,
+        132.81,
+        326.92,
+        739.13,
+        1581.4,
+        4126.21,
+        8374.38
+      ]
+    },
+    "R": {
+      "label": "RNG coins (Orbit, Titan)",
+      "pnl": [
+        17.45,
+        47.2,
+        156.72,
+        359.93,
+        786.9,
+        1662.74,
+        4328.33,
+        8799.55
+      ]
+    }
+  },
+  "classes": {
+    "crypto": {
+      "name": "Crypto",
+      "slug": "crypto"
+    },
+    "rng": {
+      "name": "RNG coins",
+      "slug": "rng-coins"
+    },
+    "stocks": {
+      "name": "Stocks",
+      "slug": "stocks"
+    },
+    "futures": {
+      "name": "Index futures",
+      "slug": "indices"
+    },
+    "commodities": {
+      "name": "Commodities",
+      "slug": "commodities"
+    },
+    "forex": {
+      "name": "Forex",
+      "slug": "forex"
+    }
+  },
+  "markets": [
+    {
+      "t": "AAVE",
+      "n": "Aave",
+      "c": "crypto",
+      "p": "/crypto/aave",
+      "mp": 20000,
+      "cv": "B"
+    },
+    {
+      "t": "ADA",
+      "n": "Cardano",
+      "c": "crypto",
+      "p": "/crypto/cardano",
+      "mp": 25000,
+      "cv": "B"
+    },
+    {
+      "t": "AVAX",
+      "n": "Avalanche",
+      "c": "crypto",
+      "p": "/crypto/avalanche",
+      "mp": 25000,
+      "cv": "B"
+    },
+    {
+      "t": "BCH",
+      "n": "Bitcoin Cash",
+      "c": "crypto",
+      "p": "/crypto/bitcoin-cash",
+      "mp": 20000,
+      "cv": "B2"
+    },
+    {
+      "t": "BNB",
+      "n": "BNB",
+      "c": "crypto",
+      "p": "/crypto/bnb",
+      "mp": 70000,
+      "cv": "A"
+    },
+    {
+      "t": "BTC",
+      "n": "Bitcoin",
+      "c": "crypto",
+      "p": "/crypto/bitcoin",
+      "mp": 200000,
+      "cv": "A"
+    },
+    {
+      "t": "DOGE",
+      "n": "Dogecoin",
+      "c": "crypto",
+      "p": "/crypto/dogecoin",
+      "mp": 20000,
+      "cv": "B"
+    },
+    {
+      "t": "ETH",
+      "n": "Ethereum",
+      "c": "crypto",
+      "p": "/crypto/ethereum",
+      "mp": 200000,
+      "cv": "A"
+    },
+    {
+      "t": "HBAR",
+      "n": "Hedera",
+      "c": "crypto",
+      "p": "/crypto/hedera",
+      "mp": 12500,
+      "cv": "B"
+    },
+    {
+      "t": "HYPE",
+      "n": "Hyperliquid",
+      "c": "crypto",
+      "p": "/crypto/hyperliquid",
+      "mp": 80000,
+      "cv": "B2"
+    },
+    {
+      "t": "LINK",
+      "n": "Chainlink",
+      "c": "crypto",
+      "p": "/crypto/chainlink",
+      "mp": 15000,
+      "cv": "B"
+    },
+    {
+      "t": "LTC",
+      "n": "Litecoin",
+      "c": "crypto",
+      "p": "/crypto/litecoin",
+      "mp": 25000,
+      "cv": "B2"
+    },
+    {
+      "t": "NEAR",
+      "n": "NEAR",
+      "c": "crypto",
+      "p": "/crypto/near",
+      "mp": 80000,
+      "cv": "B2"
+    },
+    {
+      "t": "SOL",
+      "n": "Solana",
+      "c": "crypto",
+      "p": "/crypto/solana",
+      "mp": 200000,
+      "cv": "A"
+    },
+    {
+      "t": "SUI",
+      "n": "Sui",
+      "c": "crypto",
+      "p": "/crypto/sui",
+      "mp": 25000,
+      "cv": "B"
+    },
+    {
+      "t": "TAO",
+      "n": "Bittensor",
+      "c": "crypto",
+      "p": "/crypto/bittensor",
+      "mp": 25000,
+      "cv": "B"
+    },
+    {
+      "t": "TRX",
+      "n": "TRON",
+      "c": "crypto",
+      "p": "/crypto/tron",
+      "mp": 15000,
+      "cv": "B"
+    },
+    {
+      "t": "UNI",
+      "n": "Uniswap",
+      "c": "crypto",
+      "p": "/crypto/uniswap",
+      "mp": 20000,
+      "cv": "B"
+    },
+    {
+      "t": "XLM",
+      "n": "Stellar",
+      "c": "crypto",
+      "p": "/crypto/stellar-coin",
+      "mp": 20000,
+      "cv": "B"
+    },
+    {
+      "t": "XRP",
+      "n": "XRP",
+      "c": "crypto",
+      "p": "/crypto/xrp",
+      "mp": 70000,
+      "cv": "B2"
+    },
+    {
+      "t": "ZEC",
+      "n": "Zcash",
+      "c": "crypto",
+      "p": "/crypto/zcash",
+      "mp": 80000,
+      "cv": "A"
+    },
+    {
+      "t": "ORBT",
+      "n": "Orbit",
+      "c": "rng",
+      "p": "/rng/orbit",
+      "mp": 200000,
+      "cv": "R"
+    },
+    {
+      "t": "TITN",
+      "n": "Titan",
+      "c": "rng",
+      "p": "/rng/titan",
+      "mp": 200000,
+      "cv": "R"
+    },
+    {
+      "t": "AAPL",
+      "n": "Apple",
+      "c": "stocks",
+      "p": "/stocks/aapl",
+      "mp": 200000,
+      "cv": "A"
+    },
+    {
+      "t": "AMD",
+      "n": "AMD",
+      "c": "stocks",
+      "p": "/stocks/amd",
+      "mp": 70000,
+      "cv": "A"
+    },
+    {
+      "t": "AMZN",
+      "n": "Amazon",
+      "c": "stocks",
+      "p": "/stocks/amzn",
+      "mp": 200000,
+      "cv": "A"
+    },
+    {
+      "t": "ANT",
+      "n": "Anthropic",
+      "c": "stocks",
+      "p": "/stocks/ant",
+      "mp": 20000,
+      "cv": "N"
+    },
+    {
+      "t": "COIN",
+      "n": "Coinbase",
+      "c": "stocks",
+      "p": "/stocks/coin",
+      "mp": 70000,
+      "cv": "A"
+    },
+    {
+      "t": "GOOGL",
+      "n": "Alphabet",
+      "c": "stocks",
+      "p": "/stocks/googl",
+      "mp": 200000,
+      "cv": "A"
+    },
+    {
+      "t": "HOOD",
+      "n": "Robinhood",
+      "c": "stocks",
+      "p": "/stocks/hood",
+      "mp": 70000,
+      "cv": "A"
+    },
+    {
+      "t": "INTC",
+      "n": "Intel",
+      "c": "stocks",
+      "p": "/stocks/intc",
+      "mp": 50000,
+      "cv": "A"
+    },
+    {
+      "t": "META",
+      "n": "Meta",
+      "c": "stocks",
+      "p": "/stocks/meta",
+      "mp": 80000,
+      "cv": "A"
+    },
+    {
+      "t": "MSFT",
+      "n": "Microsoft",
+      "c": "stocks",
+      "p": "/stocks/msft",
+      "mp": 200000,
+      "cv": "A"
+    },
+    {
+      "t": "MU",
+      "n": "Micron",
+      "c": "stocks",
+      "p": "/stocks/mu",
+      "mp": 70000,
+      "cv": "A"
+    },
+    {
+      "t": "NFLX",
+      "n": "Netflix",
+      "c": "stocks",
+      "p": "/stocks/nflx",
+      "mp": 70000,
+      "cv": "A"
+    },
+    {
+      "t": "NVDA",
+      "n": "NVIDIA",
+      "c": "stocks",
+      "p": "/stocks/nvda",
+      "mp": 80000,
+      "cv": "A"
+    },
+    {
+      "t": "PLTR",
+      "n": "Palantir",
+      "c": "stocks",
+      "p": "/stocks/pltr",
+      "mp": 70000,
+      "cv": "B2"
+    },
+    {
+      "t": "SPCX",
+      "n": "SpaceX",
+      "c": "stocks",
+      "p": "/stocks/spcx",
+      "mp": 100000,
+      "cv": "A"
+    },
+    {
+      "t": "TSLA",
+      "n": "Tesla",
+      "c": "stocks",
+      "p": "/stocks/tsla",
+      "mp": 80000,
+      "cv": "A"
+    },
+    {
+      "t": "TSM",
+      "n": "TSMC",
+      "c": "stocks",
+      "p": "/stocks/tsm",
+      "mp": 70000,
+      "cv": "A"
+    },
+    {
+      "t": "NDX",
+      "n": "Nasdaq 100",
+      "c": "futures",
+      "p": "/futures/ndx",
+      "mp": 200000,
+      "cv": "A"
+    },
+    {
+      "t": "SPX",
+      "n": "S&P 500",
+      "c": "futures",
+      "p": "/futures/spx",
+      "mp": 200000,
+      "cv": "A"
+    },
+    {
+      "t": "WTI/USD",
+      "n": "US crude oil",
+      "c": "commodities",
+      "p": "/commodities/oil",
+      "mp": 25000,
+      "cv": "A"
+    },
+    {
+      "t": "XAG/USD",
+      "n": "Silver",
+      "c": "commodities",
+      "p": "/commodities/silver",
+      "mp": 70000,
+      "cv": "A"
+    },
+    {
+      "t": "XAU/USD",
+      "n": "Gold",
+      "c": "commodities",
+      "p": "/commodities/gold",
+      "mp": 80000,
+      "cv": "A"
+    },
+    {
+      "t": "XPD/USD",
+      "n": "Palladium",
+      "c": "commodities",
+      "p": "/commodities/palladium",
+      "mp": 20000,
+      "cv": "A"
+    },
+    {
+      "t": "XPT/USD",
+      "n": "Platinum",
+      "c": "commodities",
+      "p": "/commodities/platinum",
+      "mp": 25000,
+      "cv": "A"
+    },
+    {
+      "t": "EUR/USD",
+      "n": "Euro / US dollar",
+      "c": "forex",
+      "p": "/forex/eur-usd",
+      "mp": 200000,
+      "cv": "A"
+    },
+    {
+      "t": "GBP/USD",
+      "n": "British pound / US dollar",
+      "c": "forex",
+      "p": "/forex/gbp-usd",
+      "mp": 200000,
+      "cv": "A"
+    }
+  ]
+}

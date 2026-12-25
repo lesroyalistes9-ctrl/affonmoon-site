@@ -1,0 +1,152 @@
+---
+import Base from '../../layouts/Base.astro';
+import Offer from '../../components/Offer.astro';
+import Sources from '../../components/Sources.astro';
+import Faq from '../../components/Faq.astro';
+import { faqLd, articleLd } from '../../content/index.js';
+import { site, mk, keptPct, pct, usd, usd0, rawGain, readings, marketsByClass } from '../../lib/site.js';
+
+const copy = {
+  crypto: {
+    title: 'Crypto on Moon.com: 21 coins, fees and max profit for each',
+    h1: 'Crypto markets on Moon.com',
+    description: 'Moon.com lists 21 cryptocurrencies at up to 1000x. Bitcoin, Ethereum, Solana, BNB and Zcash keep more of a win than the other altcoins. Max profit per coin.',
+    lede: 'Moon lists 21 cryptocurrencies. They split into two main fee groups. Bitcoin, Ethereum, Solana, BNB and Zcash keep 44.6% of the raw gain on a 0.10% move. The other sixteen keep 28.3%.',
+    body: `<p>The gap closes as the move grows: after a 5% move both groups keep about 82%. So the altcoin penalty only matters for the short, small moves that very high leverage is built around.</p><p>Max profit per bet ranges from $12,500 on Hedera to $200,000 on Bitcoin, Ethereum and Solana. Moon's learning centre ranks seven of its coins by volatility, with Zcash the most volatile and Bitcoin the least. Five altcoins (BCH, HYPE, LTC, NEAR, XRP) pay slightly more than the others on the very smallest move we read, $10.00 instead of $8.50 at +0.05%, and the same afterwards.</p>`,
+    faq: [
+      { q: 'Which cryptocurrencies can I bet on at Moon.com?', a: 'AAVE, ADA, AVAX, BCH, BNB, BTC, DOGE, ETH, HBAR, HYPE, LINK, LTC, NEAR, SOL, SUI, TAO, TRX, UNI, XLM, XRP and ZEC.' },
+      { q: 'What is the max profit on a Bitcoin bet at Moon?', a: '$200,000 per bet, as shown in Moon\'s fee window.' },
+    ],
+    sources: ['markets', 'calc', 'learn-top'],
+  },
+  rng: {
+    title: 'Moon.com RNG coins Orbit and Titan: how they work, how to verify',
+    h1: 'Orbit and Titan: Moon\'s RNG coins',
+    description: 'Orbit (ORBT) and Titan (TITN) are simulated Moon.com markets. A new price every 250 ms from a weekly seed published afterwards. Formula and fees.',
+    lede: 'Orbit and Titan are not real assets. They are simulated markets that print a new price every 250 milliseconds from a secret weekly seed. Moon publishes the seed after the week, so anyone can recompute the whole price path.',
+    body: `<h2>How the price is made</h2><ul><li>A week runs from Monday 00:00 UTC to Sunday: 2,419,200 ticks.</li><li>Orbit opens each week at 3,000.12 with two decimals. Titan opens at 2.12345 with five.</li><li>For each tick, Moon hashes the seed and the tick number with SHA-256, uses the result as the key of an HMAC-SHA256 over the symbol, and turns the first four bytes into a number between 0 and 1.</li><li>That number becomes a move between minus and plus the symbol's volatility, applied to the previous price.</li><li>The seed is kept private during the week and then published in a catalog holding the last five weeks. Moon provides a Python script to check it.</li></ul><p>The help article gives a volatility of 0.0001 per tick for both coins. The market pages state a maximum move per tick of 0.03% for Orbit and 0.05% for Titan. We report both figures as Moon gives them.</p><h2>What to keep in mind</h2><ul><li>No seed hash is published before the week starts, so you can verify the path afterwards but cannot prove in advance that the seed was fixed.</li><li>RNG coins keep more of a win than any other market: 47.2% of the raw gain on a 0.10% move and 78.7% on 1%.</li><li>You cannot bet on Orbit or Titan while a <a href="/bonus/">deposit bonus</a> is active.</li><li>A random walk has no news, no trend and no edge to find. At 1000x it is a fast coin flip with a fee.</li></ul>`,
+    faq: [
+      { q: 'What are RNG coins on Moon.com?', a: 'Simulated markets, Orbit and Titan, whose prices are generated from a cryptographic seed instead of a real market.' },
+      { q: 'Are Moon.com RNG coins provably fair?', a: 'The weekly seed is published after the week ends, and the formula is public, so the past price path can be recomputed. Moon does not mention a hash of the seed published in advance.' },
+      { q: 'Can I use the deposit bonus on Orbit or Titan?', a: 'No. Moon\'s interface blocks both while a deposit bonus is active.' },
+    ],
+    sources: ['help-rng', 'markets', 'calc', 'ui'],
+  },
+  stocks: {
+    title: 'Stocks on Moon.com: 17 names at 1000x, hours, fees',
+    h1: 'Stock markets on Moon.com',
+    description: 'Moon.com lists 17 stocks at up to 1000x, including Apple, NVIDIA, Tesla, Anthropic and SpaceX. Open around the clock on alternative feeds. Fees and caps.',
+    lede: 'Moon lists 17 stocks, each up to 1000x and open around the clock. You bet on the price. You do not own shares, get no dividends and have no shareholder rights.',
+    body: `<p>Outside exchange hours Moon keeps quoting. Its help centre says extended-hours prices for many equities are computed through SEDA Protocol from several inputs, including perpetual futures where appropriate, until the exchange reopens. Its risk disclosure says non-crypto markets may have limited hours, and the interface has a Market Closed state.</p><p>The list includes Anthropic (ANT) and SpaceX (SPCX), which Moon's pages describe as listed on Nasdaq. Moon's Apple page notes that its price does not adjust for stock splits.</p><p>Fifteen of the seventeen share the fee curve of Bitcoin. Palantir follows the altcoin curve and Anthropic has its own.</p>`,
+    faq: [
+      { q: 'Which stocks are on Moon.com?', a: 'AAPL, AMD, AMZN, ANT, COIN, GOOGL, HOOD, INTC, META, MSFT, MU, NFLX, NVDA, PLTR, SPCX, TSLA and TSM.' },
+      { q: 'Can I bet on stocks at the weekend on Moon?', a: 'Moon advertises stock markets as open 24/7 using alternative price feeds. Its risk disclosure allows for limited hours on non-crypto markets.' },
+    ],
+    sources: ['markets', 'help-datafeed', 'risk', 'calc', 'ui'],
+  },
+  futures: {
+    title: 'Nasdaq 100 and S&P 500 on Moon.com: 1000x index bets',
+    h1: 'Index markets on Moon.com',
+    description: 'Moon.com lists the Nasdaq 100 (NDX) and the S&P 500 (SPX) at up to 1000x, with a $200,000 max profit per bet and the same fee curve as Bitcoin.',
+    lede: 'Moon lists two indices, the Nasdaq 100 and the S&P 500, each up to 1000x with a $200,000 cap per bet. Bets have no expiry: they stay open until you close them or they bust.',
+    body: `<p>Moon's index page names dxFeed, Pyth and SEDA as price sources. At 1000x a 0.1% move in the index against you ends the bet.</p>`,
+    faq: [{ q: 'Can I bet on the S&P 500 on Moon.com?', a: 'Yes, as SPX, up to 1000x. The Nasdaq 100 is listed as NDX.' }],
+    sources: ['markets', 'calc', 'help-datafeed'],
+  },
+  commodities: {
+    title: 'Gold, silver and oil on Moon.com: 1000x, fees, max profit',
+    h1: 'Commodity markets on Moon.com',
+    description: 'Moon.com lists gold, silver, platinum, palladium and US crude oil at up to 1000x. Max profit from $20,000 to $80,000 per bet. Same fee curve as Bitcoin.',
+    lede: 'Five commodities are listed: gold, silver, platinum, palladium and US crude oil. All go to 1000x. Gold has the highest cap, $80,000 per bet, and palladium the lowest, $20,000.',
+    body: `<p>All five share the fee curve of Bitcoin: 44.6% of the raw gain kept on a 0.10% move, 74.3% on 1%. Moon's oil page says that outside market hours the WTI price is updated from Moon's live price feed.</p>`,
+    faq: [{ q: 'What leverage does Moon.com offer on gold?', a: 'Up to 1000x on XAU/USD, with a maximum profit of $80,000 per bet.' }],
+    sources: ['markets', 'calc'],
+  },
+  forex: {
+    title: 'Forex on Moon.com: EUR/USD and GBP/USD at 1000x',
+    h1: 'Forex markets on Moon.com',
+    description: 'Moon.com lists two currency pairs, EUR/USD and GBP/USD, at up to 1000x with a $200,000 max profit per bet and the same fee curve as Bitcoin.',
+    lede: 'Two currency pairs are listed, EUR/USD and GBP/USD. Both go to 1000x with a $200,000 cap per bet.',
+    body: `<p>Currency pairs usually move less in a day than coins do. A bet that stays open for more than 8 hours starts paying the holding fee, which is taken from your balance.</p>`,
+    faq: [{ q: 'Which forex pairs are on Moon.com?', a: 'EUR/USD and GBP/USD.' }],
+    sources: ['markets', 'calc', 'ui'],
+  },
+};
+
+export function getStaticPaths() {
+  return Object.entries(mk.classes).map(([c, v]) => ({ params: { cls: v.slug }, props: { c } }));
+}
+
+const { c } = Astro.props;
+const info = copy[c];
+const cls = mk.classes[c];
+const list = marketsByClass(c);
+const path = `/markets/${cls.slug}/`;
+const crumbs = [
+  { name: 'Markets', path: '/markets/' },
+  { name: cls.name, path },
+];
+const cvs = [...new Set(list.map((m) => m.cv))];
+---
+
+<Base title={info.title} description={info.description} path={path} updated={mk.readAt} crumbs={crumbs} jsonld={[articleLd({ title: info.title, description: info.description, path, updated: mk.readAt }, site), faqLd(info.faq)]}>
+  <h1>{info.h1}</h1>
+  <p class="lede">{info.lede}</p>
+  <p class="checked">Market list and calculator read on {readings}</p>
+
+  <h2>The list</h2>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr><th>Market</th><th>Name</th><th class="num">Top leverage</th><th class="num">Max profit per bet</th><th class="num">Kept at +0.10%</th><th class="num">+1%</th><th class="num">+5%</th></tr>
+      </thead>
+      <tbody>
+        {
+          list.map((m) => (
+            <tr>
+              <th scope="row">{m.t}</th>
+              <td>{m.n}</td>
+              <td class="num">1000x</td>
+              <td class="num">{usd0(m.mp)}</td>
+              <td class="num">{pct(keptPct(m.cv, 1))}</td>
+              <td class="num">{pct(keptPct(m.cv, 4))}</td>
+              <td class="num">{pct(keptPct(m.cv, 6))}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <section set:html={info.body.startsWith('<h2') ? info.body : '<h2>What is specific to these markets</h2>' + info.body} />
+
+  <h2>Payout on a $100 bet at 1000x</h2>
+  <div class="table-scroll">
+    <table>
+      <caption>From Moon's calculator. Raw gain is wager x leverage x move. The 1% opening fee is extra.</caption>
+      <thead>
+        <tr>
+          <th>Move in your favour</th>
+          <th class="num">Raw gain</th>
+          {cvs.map((cv) => <th class="num">{list.filter((m) => m.cv === cv).length === list.length ? 'Paid out' : list.filter((m) => m.cv === cv).map((m) => m.t).slice(0, 4).join(', ') + (list.filter((m) => m.cv === cv).length > 4 ? '...' : '')}</th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {
+          mk.moves.map((mv, i) => (
+            <tr>
+              <th scope="row">+{mv.toFixed(2)}%</th>
+              <td class="num">{usd0(rawGain(i))}</td>
+              {cvs.map((cv) => <td class="num">{usd(mk.curves[cv].pnl[i])}</td>)}
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <p>How the fee works and how we read it: <a href="/fees/">Moon.com fees</a>. All markets: <a href="/markets/">the full list</a>.</p>
+
+  <Offer />
+  <Faq items={info.faq} />
+  <Sources ids={info.sources} />
+</Base>

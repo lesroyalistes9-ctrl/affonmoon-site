@@ -1,0 +1,19 @@
+---
+const { items = [], heading = 'Questions people ask' } = Astro.props;
+---
+
+{
+  items.length > 0 && (
+    <section aria-labelledby="faq-h">
+      <h2 id="faq-h">{heading}</h2>
+      <dl class="faq">
+        {items.map((f) => (
+          <>
+            <dt>{f.q}</dt>
+            <dd set:html={f.a} />
+          </>
+        ))}
+      </dl>
+    </section>
+  )
+}

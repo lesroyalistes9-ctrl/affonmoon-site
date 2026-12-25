@@ -1,0 +1,104 @@
+---
+import '../styles/base.css';
+import { site, nav, fmtDate } from '../lib/site.js';
+
+const { title, description, path = Astro.url.pathname, updated, crumbs = [], jsonld = [], noindex = false, ogImage = '/og/default.png' } = Astro.props;
+const canonical = new URL(path, site.url).href;
+const og = new URL(ogImage, site.url).href;
+
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': site.url + '/#org',
+  name: site.name,
+  url: site.url,
+  description: 'Independent Moon.com partner desk. Publishes dated readings of Moon.com fees, terms, markets and bonus rules.',
+  sameAs: [site.x, site.telegram, site.repo],
+};
+const website = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': site.url + '/#site', url: site.url, name: site.name, publisher: { '@id': site.url + '/#org' }, inLanguage: 'en' };
+const trail = [{ name: 'Home', path: '/' }, ...crumbs];
+const breadcrumb = crumbs.length
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: trail.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: new URL(c.path, site.url).href })),
+    }
+  : null;
+const ld = [org, website, breadcrumb, ...jsonld].filter(Boolean);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={og} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@AffOnMoon" />
+    <meta name="theme-color" content="#0a0d1a" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title="Moon.com change log" href="/feed.xml" />
+    <link rel="alternate" type="text/plain" title="LLM-readable summary" href="/llms.txt" />
+    {ld.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
+  </head>
+  <body>
+    <header class="site-head">
+      <div class="wrap">
+        <a class="logo" href="/" aria-label="AffOnMoon home"
+          >AFFON<b>MOON</b><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#e3b341" d="M3 18h18l1.5-10-5.2 3.6L12 4 6.7 11.6 1.5 8z" /><rect x="3" y="19.3" width="18" height="2" fill="#e3b341" /></svg></a
+        >
+        <nav class="site-nav" aria-label="Main">
+          {nav.map(([href, label]) => <a href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>{label}</a>)}
+        </nav>
+      </div>
+    </header>
+    <main>
+      <div class="wrap">
+        {
+          crumbs.length > 0 && (
+            <p class="crumbs">
+              {trail.map((c, i) => (i < trail.length - 1 ? <><a href={c.path}>{c.name}</a> / </> : <span>{c.name}</span>))}
+            </p>
+          )
+        }
+        <slot />
+        {updated && <p class="small" style="margin-top:3rem">Page last revised {fmtDate(updated)}. Every figure names the Moon page it was read on. If Moon changes it, the <a href="/changelog/">change log</a> says so.</p>}
+      </div>
+    </main>
+    <footer class="site-foot">
+      <div class="wrap">
+        <nav aria-label="Footer">
+          <a href="/review/">Is Moon.com legit?</a>
+          <a href="/how-it-works/">How it works</a>
+          <a href="/leverage/">1000x leverage</a>
+          <a href="/1000x-leverage-platforms/">1000x platforms compared</a>
+          <a href="/rollbit-futures-alternative/">Rollbit futures alternative</a>
+          <a href="/vs/papertrade/">Moon vs Papertrade</a>
+          <a href="/kyc/">KYC</a>
+          <a href="/deposit/">Deposits</a>
+          <a href="/withdrawal/">Withdrawals</a>
+          <a href="/vip/">VIP and rakeback</a>
+          <a href="/promo-code/">Promo code</a>
+          <a href="/app/">App</a>
+          <a href="/glossary/">Glossary</a>
+          <a href="/faq/">FAQ</a>
+          <a href="/about/">About and disclosure</a>
+          <a href="/responsible-gambling/">Responsible gambling</a>
+          <a href="/legal/">Legal</a>
+        </nav>
+        <p>AffOnMoon is an independent partner desk. It is not Moon.com and does not speak for it. Links to Moon.com on this site are affiliate links: we are paid when you sign up through them, at no cost to you.</p>
+        <p>Moon.com offers leveraged bets against the house, which takes a fee on every bet. You can lose your whole wager in seconds at high leverage. Adults only, and only where Moon.com accepts customers. If betting stops being fun, <a href="/responsible-gambling/">set a limit or take a break</a>.</p>
+        <p><a href={site.x}>X</a> &nbsp; <a href={site.telegram}>Telegram</a> &nbsp; <a href="/feed.xml">RSS</a> &nbsp; <a href="/data/moon.json">Open data</a> &nbsp; <a href={site.repo}>Source</a></p>
+      </div>
+    </footer>
+  </body>
+</html>

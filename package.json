@@ -1,0 +1,20 @@
+{
+  "name": "affonmoon-site",
+  "type": "module",
+  "version": "2.0.0",
+  "private": true,
+  "description": "affonmoon.com: independent Moon.com guide, tools and daily change log",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "monitor": "node scripts/monitor.mjs",
+    "qa": "node scripts/qa.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.2.1",
+    "@fontsource-variable/hanken-grotesk": "^5.1.0",
+    "@fontsource-variable/newsreader": "^5.1.0",
+    "astro": "^5.0.0"
+  }
+}

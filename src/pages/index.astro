@@ -1,0 +1,110 @@
+---
+import Base from '../layouts/Base.astro';
+import Offer from '../components/Offer.astro';
+import { site, facts, mk, changelog, keptPct, pct, usd, fmtDate, readings } from '../lib/site.js';
+
+const title = 'Moon.com fees, bonus, countries and rules, checked daily | AffOnMoon';
+const description = 'Independent Moon.com reference: what a winning bet keeps on all 49 markets, the 100% deposit bonus conditions, the 42 barred countries, KYC and a daily change log.';
+const rows = [
+  ['Bitcoin, Ethereum, Solana, most stocks, gold, forex', 'A'],
+  ['Most altcoins (Dogecoin, Cardano, Chainlink...)', 'B'],
+  ['Orbit and Titan, the RNG coins', 'R'],
+];
+const cols = [1, 3, 4, 6]; // 0.10%, 0.50%, 1%, 5%
+const latest = [...changelog].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
+const guides = [
+  ['/bonus/', 'The deposit bonus', '100% up to $500, and the profit target that unlocks it'],
+  ['/fees/', 'Fees on every market', 'Opening fee, performance fee, holding fee, measured'],
+  ['/countries/', 'Is Moon available in your country?', 'The 42 barred jurisdictions and a quick checker'],
+  ['/kyc/', 'KYC', 'Documents wanted before a first deposit'],
+  ['/leverage/', '1000x leverage', 'Bust distance at every leverage'],
+  ['/markets/', 'The 49 markets', 'Crypto, stocks, indices, metals, forex, RNG coins'],
+  ['/calculator/', 'Calculators', 'Payout after fees, bust price, bonus unlock'],
+  ['/promo-code/', 'Promo code', 'Affiliate code, offer code, and the 24-hour window'],
+  ['/vip/', 'VIP and rakeback', '3.5% of fees back, and the VIP levels'],
+  ['/deposit/', 'Deposits', '20 crypto assets and their networks'],
+  ['/withdrawal/', 'Withdrawals', 'The rules Moon applies before money leaves'],
+  ['/review/', 'Is Moon.com legit?', 'Company, licence, strengths and gaps'],
+  ['/how-it-works/', 'How Moon works', 'An Up or Down bet from open to close'],
+  ['/1000x-leverage-platforms/', '1000x platforms compared', 'Where else 1000x exists and what it costs'],
+  ['/rollbit-futures-alternative/', 'Rollbit futures closed', 'What its notice says and where the product type still exists'],
+  ['/vs/papertrade/', 'Moon vs Papertrade', 'Two 1000x products side by side'],
+  ['/app/', 'The app', 'No store app yet, and how to install the web app'],
+];
+---
+
+<Base title={title} description={description} path="/">
+  <h1>Moon.com, checked every day against its own pages</h1>
+  <p class="lede">
+    Fees read off Moon's calculator on all {facts.counts.markets} markets. The {facts.counts.prohibited} barred countries. The bonus conditions. The identity rules. Each figure is dated, names its source, and is logged when Moon changes it.
+  </p>
+
+  <div class="table-scroll">
+    <table>
+      <caption>What a winning $100 bet at 1000x keeps of its raw gain, after Moon's performance fee. Read in Moon's calculator on {readings}.</caption>
+      <thead>
+        <tr>
+          <th>Price move in your favour</th>
+          {cols.map((i) => <th class="num">{mk.moves[i].toFixed(2)}%</th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {
+          rows.map(([label, cv]) => (
+            <tr>
+              <th scope="row">{label}</th>
+              {cols.map((i) => <td class="num">{pct(keptPct(cv, i))}</td>)}
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <p>
+    A 0.10% move is the whole distance between entry and bust at 1000x. On Bitcoin that win has a raw gain of $100 and pays {usd(mk.curves.A.pnl[1])}. <a href="/fees/">All 49 markets and how we read them</a>.
+  </p>
+
+  <Offer />
+
+  <dl class="figures">
+    <div><dt>Markets</dt><dd>{facts.counts.markets}<small>crypto, stocks, indices, metals, oil, forex</small></dd></div>
+    <div><dt>Top leverage</dt><dd>1000x<small>bust after a 0.1% move</small></dd></div>
+    <div><dt>Opening fee</dt><dd>1%<small>of the wager, not the position</small></dd></div>
+    <div><dt>Barred jurisdictions</dt><dd>{facts.counts.prohibited}<small>US, UK, France, Germany among them</small></dd></div>
+    <div><dt>Identity documents</dt><dd>Before deposit<small>sent before a deposit, approved before a withdrawal</small></dd></div>
+    <div><dt>Rakeback</dt><dd>3.5%<small>of the fees you pay</small></dd></div>
+  </dl>
+
+  <h2>Latest changes at Moon</h2>
+  <ul class="log">
+    {
+      latest.map((e) => (
+        <li>
+          <time datetime={e.date}>{fmtDate(e.date)}</time>
+          <div>
+            <h3><a href={e.link}>{e.title}</a></h3>
+            <p>{e.body}</p>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+  <p><a href="/changelog/">The full change log</a></p>
+
+  <h2>Everything we have checked</h2>
+  <ul class="toc">
+    {
+      guides.map(([href, t, d]) => (
+        <li>
+          <a href={href}>{t}</a>
+          <span>{d}</span>
+        </li>
+      ))
+    }
+  </ul>
+
+  <h2>You have an audience?</h2>
+  <p>
+    Moon's public affiliate page pays 10%. Creators who join through our desk get 25% of net gaming revenue for life, and their players get the deposit bonus. Nothing is paid upfront. <a href="/partners/">How the partner deal works</a>.
+  </p>
+</Base>

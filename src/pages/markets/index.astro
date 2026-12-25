@@ -1,0 +1,59 @@
+---
+import Base from '../../layouts/Base.astro';
+import Offer from '../../components/Offer.astro';
+import Sources from '../../components/Sources.astro';
+import Faq from '../../components/Faq.astro';
+import { faqLd, articleLd } from '../../content/index.js';
+import { site, mk, keptPct, pct, usd0, readings, classOrder, marketsByClass } from '../../lib/site.js';
+
+const path = '/markets/';
+const title = 'Moon.com markets: all 49, with max profit and fees';
+const description = 'The 49 markets on Moon.com: 21 cryptocurrencies, 17 stocks, 2 indices, 5 commodities, 2 forex pairs and 2 RNG coins. Max profit and share of a win kept, per market.';
+const faq = [
+  { q: 'How many markets does Moon.com have?', a: `${mk.markets.length} on ${readings}: 21 cryptocurrencies, 17 stocks, 2 index futures, 5 commodities, 2 currency pairs and 2 RNG coins.` },
+  { q: 'Can I bet on stocks on Moon.com?', a: 'Yes, 17 of them, including Apple, NVIDIA, Tesla, Microsoft, Anthropic and SpaceX. You bet on the price and never own a share.' },
+  { q: 'Can I bet on gold on Moon.com?', a: 'Yes. Gold, silver, platinum, palladium and US crude oil are listed, each up to 1000x.' },
+  { q: 'Are Moon.com markets open 24/7?', a: 'Moon advertises all of them as open around the clock, stocks included, using alternative price feeds outside market hours. Its risk disclosure says non-crypto markets may have limited hours.' },
+];
+---
+
+<Base title={title} description={description} path={path} updated={mk.readAt} crumbs={[{ name: 'Markets', path }]} jsonld={[articleLd({ title, description, path, updated: mk.readAt }, site), faqLd(faq)]}>
+  <h1>The {mk.markets.length} markets on Moon.com</h1>
+  <p class="lede">
+    Every market goes to 1000x and charges the same 1% opening fee. What differs is the cap on a single win and how much of a win the performance fee leaves you.
+  </p>
+  <p class="checked">Market list and calculator read on {readings}</p>
+
+  {
+    classOrder.map((c) => (
+      <section>
+        <h2 id={mk.classes[c].slug}>
+          {mk.classes[c].name} ({marketsByClass(c).length})
+        </h2>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>Market</th><th>Name</th><th class="num">Max profit per bet</th><th class="num">Kept at +0.10%</th><th class="num">Kept at +1%</th></tr>
+            </thead>
+            <tbody>
+              {marketsByClass(c).map((m) => (
+                <tr>
+                  <th scope="row">{m.t}</th>
+                  <td>{m.n}</td>
+                  <td class="num">{usd0(m.mp)}</td>
+                  <td class="num">{pct(keptPct(m.cv, 1))}</td>
+                  <td class="num">{pct(keptPct(m.cv, 4))}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p><a href={`/markets/${mk.classes[c].slug}/`}>More on {mk.classes[c].name.toLowerCase()} at Moon</a></p>
+      </section>
+    ))
+  }
+
+  <Offer />
+  <Faq items={faq} />
+  <Sources ids={['markets', 'calc', 'risk', 'help-datafeed']} />
+</Base>

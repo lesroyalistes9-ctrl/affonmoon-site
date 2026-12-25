@@ -1,0 +1,18 @@
+---
+import { site, facts, fmtDate } from '../lib/site.js';
+const { heading = 'First deposit doubled, up to $500', level = 2 } = Astro.props;
+const H = `h${level}`;
+const b = facts.bonus;
+---
+
+<aside class="offer" aria-label="Sign-up offer">
+  <H>{heading}</H>
+  <p>
+    Our link adds a {b.pct}% bonus to a first deposit of ${b.min} to ${b.max} and switches on {b.rakebackPct}% rakeback on fees. The bonus and your deposit unlock once your profit reaches {b.profitMultiple}
+    times the deposit.
+  </p>
+  <a class="btn" href={site.goPath} rel="sponsored nofollow noopener">Open Moon.com with the bonus</a>
+  <p class="fine">
+    Affiliate link. Offer communicated to us by Moon on {fmtDate(b.since)}. <a href="/bonus/">Full conditions and what can go wrong</a>. Not available in <a href="/countries/">42 jurisdictions</a>. Identity documents are required before your first deposit.
+  </p>
+</aside>

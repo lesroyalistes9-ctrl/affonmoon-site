@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import { pages, articleLd } from '../content/index.js';
+import { site, facts } from '../lib/site.js';
+
+const path = '/faq/';
+const title = 'Moon.com FAQ: bonus, fees, countries, KYC, withdrawals';
+const description = 'Short answers to the questions people ask about Moon.com: the deposit bonus, promo codes, fees, restricted countries, KYC, withdrawals, leverage and the app.';
+const groups = pages.filter((p) => p.faq && p.faq.length).map((p) => ({ h: p.crumb || p.h1.split(':')[0], href: `/${p.slug}/`, items: p.faq }));
+---
+
+<Base title={title} description={description} path={path} updated={facts.readAt} crumbs={[{ name: 'FAQ', path }]} jsonld={[articleLd({ title, description, path, updated: facts.readAt }, site)]}>
+  <h1>Moon.com questions, short answers</h1>
+  <p class="lede">Each answer is taken from the page that covers the subject in full, with its sources.</p>
+  {
+    groups.map((g) => (
+      <section>
+        <h2><a href={g.href}>{g.h}</a></h2>
+        <dl class="faq">
+          {g.items.map((f) => (
+            <>
+              <dt>{f.q}</dt>
+              <dd set:html={f.a} />
+            </>
+          ))}
+        </dl>
+      </section>
+    ))
+  }
+  <p>More: <a href="/fees/">fees on every market</a>, <a href="/countries/">restricted countries</a>, <a href="/markets/">the 49 markets</a>.</p>
+</Base>

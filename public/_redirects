@@ -1,0 +1,25 @@
+# Old affonmoon.com (v1, 2026) addresses
+/affiliates        /partners/        301
+/affiliates/*      /partners/        301
+/register          /                 301
+/register/*        /                 301
+/login             /                 301
+/login/*           /                 301
+/aff               /partners/        301
+/aff/*             /partners/        301
+/admin             /                 301
+/admin/*           /                 301
+/rakeback          /vip/             301
+/rakeback/*        /vip/             301
+/terms             /legal/           301
+/terms/            /legal/           301
+/privacy           /legal/           301
+/privacy/          /legal/           301
+/glossary/*        /glossary/        301
+/l                 /bonus/           301
+/l/*               /bonus/           301
+/go                /bonus/           301
+/go/               /bonus/           301
+/go/moon           /go/moon/         301
+/disclosure        /about/           301
+/disclosure/       /about/           301

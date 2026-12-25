@@ -1,0 +1,503 @@
+{
+  "readAt": "2026-12-25",
+  "operator": {
+    "name": "Moon International Limited",
+    "registration": "16151",
+    "office": "Hamchako, Mutsamudu, Autonomous Island of Anjouan, Union of the Comoros",
+    "licenceNo": "ALSI-202601063-F12063 FI2",
+    "regulator": "Gaming Board of Anjouan",
+    "law": "Union of the Comoros",
+    "termsUpdated": "2026-09-15",
+    "riskUpdated": "2026-09-15",
+    "launch": "August 2026"
+  },
+  "counts": {
+    "markets": 49,
+    "prohibited": 42,
+    "depositAssets": 20,
+    "helpArticles": 22
+  },
+  "prohibited": [
+    [
+      "AF",
+      "Afghanistan"
+    ],
+    [
+      "AT",
+      "Austria"
+    ],
+    [
+      "AU",
+      "Australia"
+    ],
+    [
+      "BE",
+      "Belgium"
+    ],
+    [
+      "KY",
+      "Cayman Islands"
+    ],
+    [
+      "CO",
+      "Colombia"
+    ],
+    [
+      "HR",
+      "Croatia"
+    ],
+    [
+      "CU",
+      "Cuba"
+    ],
+    [
+      "CW",
+      "Curaçao"
+    ],
+    [
+      "CZ",
+      "Czech Republic"
+    ],
+    [
+      "CY",
+      "Cyprus"
+    ],
+    [
+      "CD",
+      "Democratic Republic of the Congo"
+    ],
+    [
+      "DK",
+      "Denmark"
+    ],
+    [
+      "FR",
+      "France"
+    ],
+    [
+      "DE",
+      "Germany"
+    ],
+    [
+      "GR",
+      "Greece"
+    ],
+    [
+      "IR",
+      "Iran"
+    ],
+    [
+      "IQ",
+      "Iraq"
+    ],
+    [
+      "IL",
+      "Israel"
+    ],
+    [
+      "IT",
+      "Italy"
+    ],
+    [
+      "LR",
+      "Liberia"
+    ],
+    [
+      "LY",
+      "Libya"
+    ],
+    [
+      "LT",
+      "Lithuania"
+    ],
+    [
+      "MT",
+      "Malta"
+    ],
+    [
+      "MX",
+      "Mexico"
+    ],
+    [
+      "NL",
+      "Netherlands"
+    ],
+    [
+      "KP",
+      "North Korea"
+    ],
+    [
+      "CA-ON",
+      "Ontario (Canada)"
+    ],
+    [
+      "PE",
+      "Peru"
+    ],
+    [
+      "PL",
+      "Poland"
+    ],
+    [
+      "PT",
+      "Portugal"
+    ],
+    [
+      "RS",
+      "Serbia"
+    ],
+    [
+      "SK",
+      "Slovakia"
+    ],
+    [
+      "ZA",
+      "South Africa"
+    ],
+    [
+      "SS",
+      "South Sudan"
+    ],
+    [
+      "ES",
+      "Spain"
+    ],
+    [
+      "SD",
+      "Sudan"
+    ],
+    [
+      "SY",
+      "Syria"
+    ],
+    [
+      "SE",
+      "Sweden"
+    ],
+    [
+      "GB",
+      "United Kingdom"
+    ],
+    [
+      "US",
+      "United States"
+    ],
+    [
+      "ZW",
+      "Zimbabwe"
+    ]
+  ],
+  "vip": [
+    {
+      "tier": "Bronze",
+      "wagered": "$10K",
+      "benefits": "Level-up bonus, rakeback enabled, weekly and monthly bonuses, VIP Telegram channel"
+    },
+    {
+      "tier": "Silver",
+      "wagered": "$50K",
+      "benefits": "Level-up bonus, higher monthly bonus"
+    },
+    {
+      "tier": "Gold",
+      "wagered": "$100K",
+      "benefits": "Level-up bonus, higher monthly bonus"
+    },
+    {
+      "tier": "Platinum I to III",
+      "wagered": "$250K to $2.5M",
+      "benefits": "Level-up bonus, higher monthly bonus, daily bonus (Reload) for 14 to 42 days"
+    },
+    {
+      "tier": "Platinum IV to VI",
+      "wagered": "$2.5M to $25M",
+      "benefits": "Dedicated VIP host, unlimited Reloads while you keep a host, host bonuses, higher weekly and monthly bonuses"
+    },
+    {
+      "tier": "Diamond I to V",
+      "wagered": "$25M to $1B",
+      "benefits": "Host bonuses, customised benefits, higher weekly and monthly bonuses"
+    }
+  ],
+  "depositAssets": [
+    [
+      "APE",
+      "ApeCoin",
+      "Ethereum"
+    ],
+    [
+      "BCH",
+      "Bitcoin Cash",
+      "Bitcoin Cash"
+    ],
+    [
+      "BNB",
+      "BNB",
+      "BSC"
+    ],
+    [
+      "BTC",
+      "Bitcoin",
+      "Bitcoin"
+    ],
+    [
+      "CRO",
+      "Cronos",
+      "Ethereum"
+    ],
+    [
+      "DAI",
+      "Dai",
+      "Ethereum, BSC, Polygon"
+    ],
+    [
+      "DOGE",
+      "Dogecoin",
+      "Dogecoin"
+    ],
+    [
+      "ETH",
+      "Ethereum",
+      "Ethereum"
+    ],
+    [
+      "LINK",
+      "Chainlink",
+      "Ethereum, BSC"
+    ],
+    [
+      "LTC",
+      "Litecoin",
+      "Litecoin"
+    ],
+    [
+      "POL",
+      "Polygon",
+      "Ethereum, Polygon"
+    ],
+    [
+      "SAND",
+      "The Sandbox",
+      "Ethereum"
+    ],
+    [
+      "SHIB",
+      "Shiba Inu",
+      "Ethereum, BSC"
+    ],
+    [
+      "SOL",
+      "Solana",
+      "Solana"
+    ],
+    [
+      "TRUMP",
+      "Official Trump",
+      "Solana"
+    ],
+    [
+      "TRX",
+      "TRON",
+      "TRON"
+    ],
+    [
+      "UNI",
+      "Uniswap",
+      "Ethereum, BSC"
+    ],
+    [
+      "USDC",
+      "USD Coin",
+      "Ethereum, BSC, Polygon, Solana"
+    ],
+    [
+      "USDT",
+      "Tether",
+      "Ethereum, BSC, Polygon, Solana, TRON"
+    ],
+    [
+      "XRP",
+      "XRP",
+      "XRP Ledger"
+    ]
+  ],
+  "bonus": {
+    "pct": 100,
+    "min": 1,
+    "max": 500,
+    "profitMultiple": 1.5,
+    "maxBetPctOfDeposit": 25,
+    "rakebackPct": 3.5,
+    "since": "2026-12-16"
+  },
+  "sources": {
+    "tos": {
+      "t": "Moon.com Terms of Service (last updated 15 September 2026)",
+      "u": "https://moon.com/policies/terms-of-service"
+    },
+    "risk": {
+      "t": "Moon.com Risk Disclosure (last updated 15 September 2026)",
+      "u": "https://moon.com/policies/risk-disclosure"
+    },
+    "privacy": {
+      "t": "Moon.com Privacy Policy",
+      "u": "https://moon.com/policies/privacy"
+    },
+    "cookies": {
+      "t": "Moon.com Cookie Policy",
+      "u": "https://moon.com/policies/cookies-policy"
+    },
+    "learn-how": {
+      "t": "Moon learning centre: How leveraged betting works",
+      "u": "https://moon.com/learn/how-leveraged-betting-works"
+    },
+    "learn-deposit": {
+      "t": "Moon learning centre: How to deposit on Moon",
+      "u": "https://moon.com/learn/how-to-deposit-on-moon"
+    },
+    "learn-withdraw": {
+      "t": "Moon learning centre: How to withdraw from Moon",
+      "u": "https://moon.com/learn/how-to-withdraw-from-moon"
+    },
+    "learn-responsible": {
+      "t": "Moon learning centre: Responsible play",
+      "u": "https://moon.com/learn/responsible-play"
+    },
+    "vip": {
+      "t": "Moon.com VIP page",
+      "u": "https://moon.com/vip"
+    },
+    "markets": {
+      "t": "Moon.com markets list",
+      "u": "https://moon.com/markets"
+    },
+    "aff-how": {
+      "t": "Moon affiliate programme: how it works",
+      "u": "https://moon.com/affiliate/how-it-works"
+    },
+    "aff-faq": {
+      "t": "Moon affiliate programme FAQ",
+      "u": "https://moon.com/affiliate/faq"
+    },
+    "help-account": {
+      "t": "Moon help: Creating and verifying your account",
+      "u": "https://help.moon.com/en/articles/15171873-creating-and-verifying-your-account"
+    },
+    "help-firstbet": {
+      "t": "Moon help: Placing your first bet",
+      "u": "https://help.moon.com/en/articles/15172080-placing-your-first-bet"
+    },
+    "help-fees": {
+      "t": "Moon help: How do the fees on Moon work?",
+      "u": "https://help.moon.com/en/articles/15388257-how-do-the-fees-on-moon-work"
+    },
+    "help-rakeback": {
+      "t": "Moon help: What is rakeback, how it works and how to get it",
+      "u": "https://help.moon.com/en/articles/16498285-what-is-rakeback-how-it-works-and-how-to-get-it"
+    },
+    "help-leverage": {
+      "t": "Moon help: How does leverage work?",
+      "u": "https://help.moon.com/en/articles/15064402-how-does-leverage-work"
+    },
+    "help-rng": {
+      "t": "Moon help: RNG coins, provably fair",
+      "u": "https://help.moon.com/en/articles/16915919-rng-coins-provably-fair"
+    },
+    "help-start": {
+      "t": "Moon help: Getting started",
+      "u": "https://help.moon.com/en/articles/16798090-getting-started-everything-you-need-to-know-to-launch-your-account-to-the-moon"
+    },
+    "help-glossary": {
+      "t": "Moon help: Betting glossary",
+      "u": "https://help.moon.com/en/articles/15438647-moon-betting-glossary"
+    },
+    "help-playmoney": {
+      "t": "Moon help: Using play money",
+      "u": "https://help.moon.com/en/articles/15173284-using-play-money-on-moon"
+    },
+    "help-app": {
+      "t": "Moon help: Does Moon have a mobile app?",
+      "u": "https://help.moon.com/en/articles/17429337-does-moon-have-a-mobile-app"
+    },
+    "help-datafeed": {
+      "t": "Moon help: How does Moon's data feed work?",
+      "u": "https://help.moon.com/en/articles/15928641-how-does-moon-s-data-feed-work"
+    },
+    "help-poa": {
+      "t": "Moon help: Proof of address, acceptable documentation",
+      "u": "https://help.moon.com/en/articles/16613732-proof-of-address-acceptable-documentation"
+    },
+    "help-poi": {
+      "t": "Moon help: Proof of identity, acceptable documentation",
+      "u": "https://help.moon.com/en/articles/16613814-proof-of-identity-acceptable-documentation"
+    },
+    "help-soi": {
+      "t": "Moon help: Proof of source of income",
+      "u": "https://help.moon.com/en/articles/16613841-proof-of-source-of-income-acceptable-documentation"
+    },
+    "help-2fa": {
+      "t": "Moon help: Two-factor authentication",
+      "u": "https://help.moon.com/en/articles/16596015-two-factor-authentication-2fa"
+    },
+    "help-security": {
+      "t": "Moon help: Security features",
+      "u": "https://help.moon.com/en/articles/15173264-security-features-on-moon"
+    },
+    "calc": {
+      "t": "Moon's fee calculator (Fees window, read in the app on 25 December 2026)",
+      "u": "https://moon.com/bet?modal=fees"
+    },
+    "ui": {
+      "t": "Interface text served with Moon.com pages (read 25 December 2026)",
+      "u": "https://moon.com/vip"
+    },
+    "partner-post": {
+      "t": "Public post by a Moon partner listing the first-deposit bonus terms (16 December 2026)",
+      "u": "https://x.com/loopooYT/status/2132911082154967061"
+    },
+    "gambling-com": {
+      "t": "Gambling.com News, 30 September 2026",
+      "u": "https://www.gambling.com/news/moon-com-launches-leveraged-up-or-down-betting-with-1000x-cap"
+    },
+    "papertrade-docs": {
+      "t": "Papertrade documentation",
+      "u": "https://docs.papertrade.xyz"
+    },
+    "learn-top": {
+      "t": "Moon learning centre: Top cryptos to bet on",
+      "u": "https://moon.com/learn/top-cryptos-to-bet-on"
+    },
+    "win-gg": {
+      "t": "Win.gg, 1 September 2026: What is Moon.com?",
+      "u": "https://win.gg/what-is-moon-com/"
+    },
+    "aster-leverage": {
+      "t": "Aster documentation: 1001x leverage",
+      "u": "https://docs.asterdexcorp.com/trading/1001x/leverage"
+    },
+    "aster-fee": {
+      "t": "Aster documentation: dynamic fee for Degen Mode",
+      "u": "https://docs.asterdexcorp.com/trading/1001x/degen-mode/dynamic-fee-for-degen-mode"
+    },
+    "leverup-fees": {
+      "t": "LeverUp documentation: fee breakdown",
+      "u": "https://leverup.gitbook.io/docs/trading/fee-breakdown"
+    },
+    "aark-fees": {
+      "t": "Aark Digital documentation: 1000x mode fee structure",
+      "u": "https://docs.aark.digital/about/1000x-mode/fee-structure"
+    },
+    "veranta-assets": {
+      "t": "Veranta documentation: Upside Perps assets and leverage",
+      "u": "https://docs.veranta.xyz/trading/upside-perps/assets-leverage"
+    },
+    "veranta-profit": {
+      "t": "Veranta documentation: Upside Perps profit sharing",
+      "u": "https://docs.veranta.xyz/trading/upside-perps/profit-sharing"
+    },
+    "rollbit-close": {
+      "t": "Rollbit help: Crypto Futures and the Crypto Portfolio are closing",
+      "u": "https://help.rollbit.com/en/articles/18947778-crypto-futures-and-the-crypto-portfolio-are-closing"
+    }
+  }
+}

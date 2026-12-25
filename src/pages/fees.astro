@@ -1,0 +1,176 @@
+---
+import Base from '../layouts/Base.astro';
+import Offer from '../components/Offer.astro';
+import Sources from '../components/Sources.astro';
+import Faq from '../components/Faq.astro';
+import { faqLd, articleLd } from '../content/index.js';
+import { site, mk, keptPct, pct, usd, usd0, rawGain, readings, classOrder } from '../lib/site.js';
+
+const path = '/fees/';
+const title = 'Moon.com fees: what a winning bet keeps on all 49 markets';
+const description = 'Moon.com charges 1% to open and a performance fee on wins. Read in its calculator: a Bitcoin win keeps 44.6% of the raw gain after a 0.10% move, 74.3% after 1%.';
+const groups = ['A', 'B', 'B2', 'N', 'R'];
+const inGroup = (g) => mk.markets.filter((m) => m.cv === g).map((m) => m.t);
+const faq = [
+  { q: 'What fees does Moon.com charge?', a: 'A 1% opening fee on the wager, a performance fee on the profit of winning bets, and a holding fee on bets left open for more than 8 hours. Its terms say there is no spread on quoted prices.' },
+  { q: 'Is the Moon.com performance fee 10%?', a: 'No. Moon states a minimum of 10%. Its own calculator shows a Bitcoin bet keeping 44.6% of its raw gain after a 0.10% move and 83.1% after a 10% move, so the fee runs from more than half the gain down to about a sixth.' },
+  { q: 'Is there a fee on losing bets?', a: 'No performance fee. The 1% opening fee was already paid when the bet opened.' },
+  { q: 'Does leverage change the fee?', a: 'Not the share kept. For a given market and price move we read the same share at 1x, 10x, 100x and 1000x. Leverage changes the size of the gain, not the proportion Moon takes.' },
+  { q: 'Which Moon.com markets have the lowest fees?', a: 'On small moves the two RNG coins keep the most of a win, then the group with Bitcoin, Ethereum, Solana, most stocks, metals and forex, and most altcoins keep the least. From a move of about 5% the groups are within a few points of each other.' },
+  { q: 'Do I get any fees back?', a: 'With rakeback, 3.5% of the fees you pay. See <a href="/vip/">VIP and rakeback</a>.' },
+];
+const dataset = {
+  '@context': 'https://schema.org',
+  '@type': 'Dataset',
+  name: 'Moon.com fee calculator readings, all 49 markets',
+  description: 'Payout shown by the Moon.com fee calculator for a $100 bet at 1000x leverage at eight favourable price moves, on each of the 49 markets, with the share of the raw gain kept.',
+  url: site.url + path,
+  dateModified: mk.readAt,
+  creator: { '@id': site.url + '/#org' },
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  distribution: [{ '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: site.url + '/data/moon.json' }],
+};
+const jsonld = [articleLd({ title, description, path, updated: mk.readAt }, site), faqLd(faq), dataset];
+---
+
+<Base title={title} description={description} path={path} updated={mk.readAt} crumbs={[{ name: 'Fees', path }]} jsonld={jsonld}>
+  <h1>Moon.com fees: what a winning bet really keeps</h1>
+  <p class="lede">
+    Moon charges 1% of your wager to open a bet and takes a performance fee from every win. Its pages call that fee "10%" or "at least 10%". Its own calculator shows it is much larger on small price moves, which are the only moves a high-leverage bet survives long enough to catch.
+  </p>
+  <p class="checked">Read in Moon's fee calculator on {readings}, all {mk.markets.length} markets</p>
+
+  <h2>The three fees</h2>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr><th>Fee</th><th>How much</th><th>When</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Opening fee</th><td>1% of the wager. $1,000 at 10x pays $10, not $100</td><td>Every bet, when it opens. Again on each Flip</td></tr>
+        <tr><th scope="row">Performance fee</th><td>Stated minimum 10% of profit. Measured: 12% to 83% of the raw gain depending on market and move</td><td>Winning bets only, taken before payout</td></tr>
+        <tr><th scope="row">Holding fee</th><td>2 basis points every 8 hours, per Moon's interface text. Moon does not say on what base</td><td>Bets open for more than 8 hours. Paid from your balance. A bet can be closed if the balance cannot cover it, or once the fees reach the wager</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>What a win keeps, by group of markets</h2>
+  <p>
+    Same bet everywhere: $100 at 1000x. The raw gain is wager x leverage x price move, so a 1% move is worth $1,000 before Moon's fee. The table gives the share of that raw gain the calculator pays out. The 1% opening fee comes on top.
+  </p>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>Price move in your favour</th>
+          {mk.moves.map((m) => <th class="num">{m.toFixed(2)}%</th>)}
+        </tr>
+        <tr>
+          <th class="muted">Raw gain on $100 at 1000x</th>
+          {mk.moves.map((_, i) => <th class="num muted">{usd0(rawGain(i))}</th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {
+          groups.map((g) => (
+            <tr>
+              <th scope="row">
+                {mk.curves[g].label}
+                <br />
+                <small>{inGroup(g).join(', ')}</small>
+              </th>
+              {mk.moves.map((_, i) => <td class="num">{pct(keptPct(g, i))}</td>)}
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Read the first column of figures slowly. At 1000x the price only has to move 0.10% against you to end the bet. A 0.05% move in your favour is half of that distance, a 50% gain on paper, and on most altcoins Moon's fee takes 83% of it.
+  </p>
+
+  <h2>In dollars: Bitcoin, $100 at 1000x</h2>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr><th>Move</th><th class="num">Raw gain</th><th class="num">Paid out</th><th class="num">Kept</th><th class="num">Moon's fee</th></tr>
+      </thead>
+      <tbody>
+        {
+          mk.moves.map((m, i) => (
+            <tr>
+              <th scope="row">+{m.toFixed(2)}%</th>
+              <td class="num">{usd(rawGain(i))}</td>
+              <td class="num up">{usd(mk.curves.A.pnl[i])}</td>
+              <td class="num">{pct(keptPct('A', i))}</td>
+              <td class="num">{usd(rawGain(i) - mk.curves.A.pnl[i])}</td>
+            </tr>
+          ))
+        }
+        <tr>
+          <th scope="row">-0.05%</th>
+          <td class="num">-$50.00</td>
+          <td class="num down">-$50.00</td>
+          <td class="num muted">no fee on a loss</td>
+          <td class="num">$0.00</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Losses are not softened. A move against you costs wager x leverage x move, in full, until it reaches the wager.</p>
+
+  <Offer heading="Fees are the same with or without a code. A code gives some back" />
+
+  <h2>Every market</h2>
+  <p>Max profit is the cap Moon shows for one bet on that market. All {mk.markets.length} markets go to 1000x and charge the 1% opening fee.</p>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr><th>Market</th><th>Type</th><th class="num">Max profit</th><th class="num">Kept at +0.10%</th><th class="num">+0.50%</th><th class="num">+1%</th><th class="num">+5%</th></tr>
+      </thead>
+      <tbody>
+        {
+          classOrder.flatMap((c) =>
+            mk.markets
+              .filter((m) => m.c === c)
+              .map((m) => (
+                <tr>
+                  <th scope="row">{m.t} <small>{m.n}</small></th>
+                  <td><a href={`/markets/${mk.classes[c].slug}/`}>{mk.classes[c].name}</a></td>
+                  <td class="num">{usd0(m.mp)}</td>
+                  <td class="num">{pct(keptPct(m.cv, 1))}</td>
+                  <td class="num">{pct(keptPct(m.cv, 3))}</td>
+                  <td class="num">{pct(keptPct(m.cv, 4))}</td>
+                  <td class="num">{pct(keptPct(m.cv, 6))}</td>
+                </tr>
+              ))
+          )
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Four descriptions, one calculator</h2>
+  <ul>
+    <li>Moon's learning centre says the performance fee is 10% of realised profit.</li>
+    <li>Its help centre says the fee has a minimum of 10% of realised profits.</li>
+    <li>Its terms say the fee is calculated by reference to short-term price movements and is the house's main edge.</li>
+    <li>Its affiliate page calls it a dynamic fee based on the total wager size and on how far the asset has risen.</li>
+  </ul>
+  <p>
+    The flat 10% is the one the calculator contradicts: on every reading the fee took 12% of the raw gain or more. "A minimum of 10%" is true and tells you little. In our readings the size of the wager made no difference between $100 and $1,000. The help centre adds that the profit shown on an open bet already includes the fee and an estimated closing price, and that the final amount can differ slightly if the market moves before execution.
+  </p>
+
+  <h2>How we read it</h2>
+  <ul>
+    <li>Fees window, ROI Fee tab, in a logged-in Moon account. Wager $100, leverage 1000x, price move set to each value in the table.</li>
+    <li>One reading per market and per move, {mk.markets.length * mk.moves.length} readings in all, on {readings}.</li>
+    <li>Checks: the share kept did not change with the wager ($100 or $1,000) or with leverage (1x, 10x, 100x, 300x, 1000x) on the markets where we tried.</li>
+    <li>We did not place bets. A live bet can settle slightly differently from the calculator.</li>
+  </ul>
+  <p>The same figures are in <a href="/data/moon.json">machine-readable form</a>. You can run your own numbers in the <a href="/calculator/">calculator</a>.</p>
+
+  <Faq items={faq} />
+  <Sources ids={['calc', 'help-fees', 'learn-how', 'tos', 'risk', 'ui', 'help-glossary']} />
+</Base>

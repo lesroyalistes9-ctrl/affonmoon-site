@@ -1,0 +1,12 @@
+---
+// Static fallback for /go/moon/. The edge function normally answers first with a redirect.
+import Base from '../../layouts/Base.astro';
+import { site } from '../../lib/site.js';
+---
+
+<Base title="Continue to Moon.com | AffOnMoon" description="Continue to Moon.com with the AffOnMoon offer attached." path="/go/moon/" noindex={true}>
+  <h1>Continue to Moon.com</h1>
+  <p class="lede">The link below opens Moon.com with our offer attached. Check first that <a href="/countries/">your country is accepted</a>.</p>
+  <p><a class="btn" href={site.offerUrl} rel="sponsored nofollow noopener">Open Moon.com with the bonus</a></p>
+  <p class="small">Affiliate link. Adults only. The house takes a fee on every bet.</p>
+</Base>

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "2026-12-25-fee-readings",
+    "date": "2026-12-25",
+    "kind": "reading",
+    "title": "First full reading of the fee calculator: all 49 markets",
+    "body": "We read Moon's fee calculator on every listed market with the same bet ($100 at 1000x). The share of the raw gain a winning bet keeps falls into five groups. Bitcoin's group (majors, most stocks, indices, metals, oil and forex) keeps 44.6% after a 0.10% move and 74.3% after 1%. Most altcoins keep 28.3% and 70.8%. The two RNG coins keep 47.2% and 78.7%.",
+    "link": "/fees/",
+    "source": "calc"
+  },
+  {
+    "id": "2026-12-25-baseline",
+    "date": "2026-12-25",
+    "kind": "baseline",
+    "title": "Baseline taken: terms, risk disclosure, markets, VIP, help centre",
+    "body": "Starting point for the daily check. The terms and the risk disclosure both show 15 September 2026 as their last update. The terms list 42 prohibited jurisdictions. Moon lists 49 markets, 20 deposit assets and 22 help-centre articles.",
+    "link": "/review/",
+    "source": "tos"
+  },
+  {
+    "id": "2026-12-16-deposit-bonus",
+    "date": "2026-12-16",
+    "kind": "change",
+    "title": "A 100% first-deposit bonus appears on partner links",
+    "body": "Moon partners began publishing a welcome offer: 100% on a first deposit of $1 to $500, unlocked by making a profit of 1.5 times the deposit. Our link carries it. Moon's help centre has no article about it yet.",
+    "link": "/bonus/",
+    "source": "partner-post"
+  },
+  {
+    "id": "2026-09-15-terms",
+    "date": "2026-09-15",
+    "kind": "change",
+    "title": "Terms of Service and Risk Disclosure updated",
+    "body": "Date shown on both documents as their last update. The risk disclosure names the gaming licence under which Moon operates.",
+    "link": "/review/",
+    "source": "tos"
+  }
+]

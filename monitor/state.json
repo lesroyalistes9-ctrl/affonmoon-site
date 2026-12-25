@@ -1,0 +1,294 @@
+{
+  "lastRun": "2026-12-25",
+  "sources": {
+    "tos": {
+      "url": "https://moon.com/policies/terms-of-service",
+      "hash": "1a9980bb0afa7907",
+      "lastOk": "2026-12-25",
+      "lastChanged": null,
+      "data": {
+        "date": "15 September 2026",
+        "prohibited": [
+          "Afghanistan",
+          "Austria",
+          "Australia",
+          "Belgium",
+          "Cayman Islands",
+          "Colombia",
+          "Croatia",
+          "Cuba",
+          "Curaçao",
+          "Czech Republic",
+          "Cyprus",
+          "Democratic Republic of the Congo",
+          "Denmark",
+          "France",
+          "Germany",
+          "Greece",
+          "Iran",
+          "Iraq",
+          "Israel",
+          "Italy",
+          "Liberia",
+          "Libya",
+          "Lithuania",
+          "Malta",
+          "Mexico",
+          "Netherlands",
+          "North Korea",
+          "Ontario",
+          "Peru",
+          "Poland",
+          "Portugal",
+          "Serbia",
+          "Slovakia",
+          "South Africa",
+          "South Sudan",
+          "Spain",
+          "Sudan",
+          "Syria",
+          "Sweden",
+          "United Kingdom",
+          "United States",
+          "Zimbabwe"
+        ]
+      }
+    },
+    "risk": {
+      "url": "https://moon.com/policies/risk-disclosure",
+      "hash": "21cad66062956118",
+      "lastOk": "2026-12-25",
+      "lastChanged": null,
+      "data": {
+        "date": "15 September 2026",
+        "prohibited": []
+      }
+    },
+    "privacy": {
+      "url": "https://moon.com/policies/privacy",
+      "hash": "332963de58f0a355",
+      "lastOk": "2026-12-25",
+      "lastChanged": null
+    },
+    "cookies": {
+      "url": "https://moon.com/policies/cookies-policy",
+      "hash": "e933825dc5152be0",
+      "lastOk": "2026-12-25",
+      "lastChanged": null
+    },
+    "affiliate-terms": {
+      "url": "https://moon.com/policies/affiliate-terms",
+      "lastError": "2026-12-25"
+    },
+    "self-exclusion": {
+      "url": "https://moon.com/policies/self-exclusion",
+      "lastError": "2026-12-25"
+    },
+    "vip": {
+      "url": "https://moon.com/vip",
+      "hash": "08ae0836de11f1fc",
+      "lastOk": "2026-12-25",
+      "lastChanged": null
+    },
+    "aff-how": {
+      "url": "https://moon.com/affiliate/how-it-works",
+      "hash": "f8c00d1bf90d42c0",
+      "lastOk": "2026-12-25",
+      "lastChanged": null
+    },
+    "aff-faq": {
+      "url": "https://moon.com/affiliate/faq",
+      "hash": "4e1d2e48c6080ebc",
+      "lastOk": "2026-12-25",
+      "lastChanged": null
+    },
+    "learn-how": {
+      "url": "https://moon.com/learn/how-leveraged-betting-works",
+      "hash": "fc54f7d19342a4e1",
+      "lastOk": "2026-12-25",
+      "lastChanged": null
+    },
+    "learn-deposit": {
+      "url": "https://moon.com/learn/how-to-deposit-on-moon",
+      "hash": "c4a1e27f5adff5d5",
+      "lastOk": "2026-12-25",
+      "lastChanged": null
+    },
+    "learn-withdraw": {
+      "url": "https://moon.com/learn/how-to-withdraw-from-moon",
+      "hash": "d6e59f35b76e68f5",
+      "lastOk": "2026-12-25",
+      "lastChanged": null
+    },
+    "learn-responsible": {
+      "url": "https://moon.com/learn/responsible-play",
+      "hash": "47ab5d98d7474338",
+      "lastOk": "2026-12-25",
+      "lastChanged": null
+    },
+    "learn-top": {
+      "url": "https://moon.com/learn/top-cryptos-to-bet-on",
+      "hash": "675c32cfb84969b6",
+      "lastOk": "2026-12-25",
+      "lastChanged": null
+    },
+    "markets": {
+      "url": "https://moon.com/markets",
+      "hash": "bb82597924793331",
+      "lastOk": "2026-12-25",
+      "lastChanged": null,
+      "data": {
+        "count": 49
+      }
+    },
+    "help-index": {
+      "url": "https://help.moon.com/en/",
+      "hash": "25137bbdfc93ec45",
+      "lastOk": "2026-12-25",
+      "lastChanged": null,
+      "data": {
+        "count": 22
+      }
+    },
+    "help-16798090": {
+      "url": "https://help.moon.com/en/articles/16798090-getting-started-everything-you-need-to-know-to-launch-your-account-to-the-moon",
+      "hash": "a72ada6552e53fca",
+      "lastOk": "2026-12-25",
+      "lastChanged": null
+    },
+    "help-15171873": {
+      "url": "https://help.moon.com/en/articles/15171873-creating-and-verifying-your-account",
+      "hash": "317e84fcf95ed643",
+      "lastOk": "2026-12-25",
+      "lastChanged": null
+    },
+    "help-15172080": {
+      "url": "https://help.moon.com/en/articles/15172080-placing-your-first-bet",
+      "hash": "31a84be0b8a9f788",
+      "lastOk": "2026-12-25",
+      "lastChanged": null
+    },
+    "help-15173284": {
+      "url": "https://help.moon.com/en/articles/15173284-using-play-money-on-moon",
+      "hash": "c7ecac8763d66b3a",
+      "lastOk": "2026-12-25",
+      "lastChanged": null
+    },
+    "help-15438647": {
+      "url": "https://help.moon.com/en/articles/15438647-moon-betting-glossary",
+      "hash": "14b039eb106aff08",
+      "lastOk": "2026-12-25",
+      "lastChanged": null
+    },
+    "help-15928641": {
+      "url": "https://help.moon.com/en/articles/15928641-how-does-moon-s-data-feed-work",
+      "hash": "e1a3efde36dcc395",
+      "lastOk": "2026-12-25",
+      "lastChanged": null
+    },
+    "help-15064402": {
+      "url": "https://help.moon.com/en/articles/15064402-how-does-leverage-work",
+      "hash": "cf142f33188e07dd",
+      "lastOk": "2026-12-25",
+      "lastChanged": null
+    },
+    "help-15388257": {
+      "url": "https://help.moon.com/en/articles/15388257-how-do-the-fees-on-moon-work",
+      "hash": "aa50d52ac65c591e",
+      "lastOk": "2026-12-25",
+      "lastChanged": null
+    },
+    "help-16011415": {
+      "url": "https://help.moon.com/en/articles/16011415-how-to-clear-cache-and-cookies",
+      "hash": "3b727d988e49bd98",
+      "lastOk": "2026-12-25",
+      "lastChanged": null
+    },
+    "help-16498285": {
+      "url": "https://help.moon.com/en/articles/16498285-what-is-rakeback-how-it-works-and-how-to-get-it",
+      "hash": "6b59a540fee87424",
+      "lastOk": "2026-12-25",
+      "lastChanged": null
+    },
+    "help-16912122": {
+      "url": "https://help.moon.com/en/articles/16912122-how-to-find-your-transaction-hash",
+      "hash": "5ed58fd580fac97e",
+      "lastOk": "2026-12-25",
+      "lastChanged": null
+    },
+    "help-16613732": {
+      "url": "https://help.moon.com/en/articles/16613732-proof-of-address-acceptable-documentation",
+      "hash": "821d2b1aa668d139",
+      "lastOk": "2026-12-25",
+      "lastChanged": null
+    },
+    "help-16613814": {
+      "url": "https://help.moon.com/en/articles/16613814-proof-of-identity-acceptable-documentation",
+      "hash": "555ce46b7f03de20",
+      "lastOk": "2026-12-25",
+      "lastChanged": null
+    },
+    "help-16613841": {
+      "url": "https://help.moon.com/en/articles/16613841-proof-of-source-of-income-acceptable-documentation",
+      "hash": "018e8e246b84ad7d",
+      "lastOk": "2026-12-25",
+      "lastChanged": null
+    },
+    "help-16915919": {
+      "url": "https://help.moon.com/en/articles/16915919-rng-coins-provably-fair",
+      "hash": "7d0648c6d8cd84ba",
+      "lastOk": "2026-12-25",
+      "lastChanged": null
+    },
+    "help-17429337": {
+      "url": "https://help.moon.com/en/articles/17429337-does-moon-have-a-mobile-app",
+      "hash": "ea86687b81e8d842",
+      "lastOk": "2026-12-25",
+      "lastChanged": null
+    },
+    "help-15173264": {
+      "url": "https://help.moon.com/en/articles/15173264-security-features-on-moon",
+      "hash": "8f77c915e415a7c2",
+      "lastOk": "2026-12-25",
+      "lastChanged": null
+    },
+    "help-16595964": {
+      "url": "https://help.moon.com/en/articles/16595964-forgotten-password",
+      "hash": "bfc54d2aeb9d79c2",
+      "lastOk": "2026-12-25",
+      "lastChanged": null
+    },
+    "help-16595990": {
+      "url": "https://help.moon.com/en/articles/16595990-passkey-info",
+      "hash": "86d3905e4bba85bd",
+      "lastOk": "2026-12-25",
+      "lastChanged": null
+    },
+    "help-16596015": {
+      "url": "https://help.moon.com/en/articles/16596015-two-factor-authentication-2fa",
+      "hash": "50ced00f85b6ffe0",
+      "lastOk": "2026-12-25",
+      "lastChanged": null
+    },
+    "help-16596029": {
+      "url": "https://help.moon.com/en/articles/16596029-lost-two-factor-authentication-2fa",
+      "hash": "a4276c6e6484ba3b",
+      "lastOk": "2026-12-25",
+      "lastChanged": null
+    },
+    "help-16596039": {
+      "url": "https://help.moon.com/en/articles/16596039-change-of-email-address-linked-to-your-account",
+      "hash": "adfd51bcc438523b",
+      "lastOk": "2026-12-25",
+      "lastChanged": null
+    },
+    "ui-strings": {
+      "url": "https://moon.com/vip",
+      "hash": "9a52ce2f52edff32",
+      "lastOk": "2026-12-25",
+      "lastChanged": null
+    }
+  },
+  "ok": 37,
+  "failed": 2
+}

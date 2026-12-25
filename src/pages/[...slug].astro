@@ -1,0 +1,93 @@
+---
+import Base from '../layouts/Base.astro';
+import Offer from '../components/Offer.astro';
+import Sources from '../components/Sources.astro';
+import Faq from '../components/Faq.astro';
+import { pages, faqLd, articleLd } from '../content/index.js';
+import { site, facts } from '../lib/site.js';
+
+export function getStaticPaths() {
+  return pages.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+
+const { p } = Astro.props;
+const path = `/${p.slug}/`;
+const crumbs = [{ name: p.crumb || p.h1.split(':')[0], path }];
+const jsonld = [articleLd({ title: p.title, description: p.description, path, updated: p.updated }, site), faqLd(p.faq)];
+---
+
+<Base title={p.title} description={p.description} path={path} updated={p.updated} crumbs={crumbs} jsonld={jsonld} noindex={p.noindex}>
+  <h1>{p.h1}</h1>
+  <p class="lede">{p.lede}</p>
+  {p.checked && <p class="checked">{p.checked}</p>}
+  {p.offer === 'top' && <Offer />}
+
+  {
+    p.assetsTable && (
+      <>
+        <h2>The 20 assets Moon accepts</h2>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Asset</th>
+                <th>Name</th>
+                <th>Networks</th>
+              </tr>
+            </thead>
+            <tbody>
+              {facts.depositAssets.map(([t, n, nets]) => (
+                <tr>
+                  <th scope="row">{t}</th>
+                  <td>{n}</td>
+                  <td>{nets}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </>
+    )
+  }
+
+  {
+    p.vipTable && (
+      <>
+        <h2>The levels</h2>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Level</th>
+                <th class="num">Wagered</th>
+                <th>What Moon lists</th>
+              </tr>
+            </thead>
+            <tbody>
+              {facts.vip.map((v) => (
+                <tr>
+                  <th scope="row">{v.tier}</th>
+                  <td class="num">{v.wagered}</td>
+                  <td>{v.benefits}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </>
+    )
+  }
+
+  {
+    p.sections.map((s) => (
+      <section>
+        <h2 id={s.id}>{s.h2}</h2>
+        <Fragment set:html={s.html} />
+      </section>
+    ))
+  }
+
+  {p.offer === 'bottom' && <Offer />}
+  <Faq items={p.faq} />
+  {p.sources.length > 0 && <Sources ids={p.sources} />}
+</Base>

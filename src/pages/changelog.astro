@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import { articleLd } from '../content/index.js';
+import { site, changelog, fmtDate, src } from '../lib/site.js';
+import state from '../../monitor/state.json';
+
+const path = '/changelog/';
+const title = 'Moon.com change log: what changed and when';
+const description = 'A dated log of changes at Moon.com: terms, fees, markets, bonuses, VIP and help-centre pages. Built from a daily automatic comparison of Moon\'s public pages.';
+const entries = [...changelog].sort((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
+const kinds = { change: 'Change', reading: 'Reading', baseline: 'Baseline', detected: 'Detected' };
+const lastRun = state.lastRun ? fmtDate(state.lastRun) : null;
+const tracked = state.ok ?? Object.keys(state.sources || {}).length;
+---
+
+<Base title={title} description={description} path={path} updated={entries[0].date} crumbs={[{ name: 'Change log', path }]} jsonld={[articleLd({ title, description, path, updated: entries[0].date }, site)]}>
+  <h1>Moon.com change log</h1>
+  <p class="lede">Moon edits its pages without announcing it. This log records what changed and on which day, from a daily automatic comparison of its public pages.</p>
+  {lastRun && <p class="checked">Last automatic check: {lastRun} (UTC), {tracked} Moon pages compared</p>}
+
+  <ul class="log">
+    {
+      entries.map((e) => (
+        <li id={e.id}>
+          <time datetime={e.date}>{fmtDate(e.date)}</time>
+          <div>
+            <h3>{e.link ? <a href={e.link}>{e.title}</a> : e.title}</h3>
+            <p>{e.body}</p>
+            <p class="small">
+              {kinds[e.kind] || 'Note'}. {e.source && <a href={src(e.source).u} rel="nofollow noopener">{src(e.source).t}</a>}
+              {e.url && <a href={e.url} rel="nofollow noopener">Moon page</a>}
+            </p>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+
+  <h2>How the log is made</h2>
+  <ul>
+    <li>Once a day a script downloads Moon's terms, risk disclosure, privacy and cookie policies, market list, VIP page, affiliate pages, learning centre and help centre.</li>
+    <li>Each page is reduced to its text and compared with the previous day's copy. A difference creates an entry marked Detected, with the page and the date.</li>
+    <li>Structured facts are compared item by item: the list of prohibited jurisdictions, the list of markets, the list of help articles, the date printed on the terms.</li>
+    <li>Entries marked Change or Reading were written by us after looking at the page ourselves.</li>
+    <li>A page that cannot be downloaded on a given day is skipped, never reported as changed.</li>
+  </ul>
+  <p>Subscribe by <a href="/feed.xml">RSS</a>, or take the log as <a href="/data/changelog.json">JSON</a>.</p>
+</Base>
