@@ -43,9 +43,9 @@ export function GET() {
   const plan = [];
   for (let i = 0; i < marketTopics.length; i++) { plan.push(factTopics[i % factTopics.length]); plan.push(marketTopics[i]); }
   const dated = plan.map((t) => ({ ...t, url: site.url + t.url }));
-  const start = Date.UTC(2026, 11, 26);
+  const start = Date.UTC(2026, 11, 25);
   const today = new Date();
   const dayIndex = Math.max(0, Math.floor((Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate()) - start) / 86400000));
   const recent = [...changelog].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5).map((e) => ({ id: e.id, date: e.date, kind: e.kind, title: e.title, body: e.body, url: site.url + '/changelog/#' + e.id }));
-  return new Response(JSON.stringify({ account: '@AffOnMoon', generatedAt: new Date().toISOString(), rotation: 'topics[(whole days since 2026-12-26, counted in UTC) % topics.length]', startDate: '2026-12-26', topicsAtBuild: { utcDate: today.toISOString().slice(0, 10), index: dayIndex % dated.length }, topics: dated, recentChanges: recent }, null, 2), { headers: { 'content-type': 'application/json; charset=utf-8' } });
+  return new Response(JSON.stringify({ account: '@AffOnMoon', generatedAt: new Date().toISOString(), rotation: 'topics[(whole days since 2026-12-25, counted in UTC) % topics.length]', startDate: '2026-12-25', topicsAtBuild: { utcDate: today.toISOString().slice(0, 10), index: dayIndex % dated.length }, topics: dated, recentChanges: recent }, null, 2), { headers: { 'content-type': 'application/json; charset=utf-8' } });
 }
