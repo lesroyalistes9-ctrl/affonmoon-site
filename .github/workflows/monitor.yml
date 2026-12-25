@@ -1,0 +1,40 @@
+name: Daily Moon check
+
+on:
+  schedule:
+    - cron: '23 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site-writes
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Compare Moon's pages with yesterday's copy
+        run: node scripts/monitor.mjs
+      - name: Commit what changed
+        id: commit
+        run: |
+          git config user.name "affonmoon-monitor"
+          git config user.email "monitor@users.noreply.github.com"
+          git add -A monitor src/data/changelog.json
+          if git diff --cached --quiet; then echo "changed=none" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if git diff --cached --name-only | grep -q 'src/data/changelog.json'; then echo "changed=all" >> "$GITHUB_OUTPUT"; else echo "changed=some" >> "$GITHUB_OUTPUT"; fi
+          git commit -q -m "Daily check $(date -u +%F)"
+          git push -q
+      - name: Tell search engines (after the site has redeployed)
+        if: steps.commit.outputs.changed != 'none'
+        run: |
+          sleep 240
+          if [ "${{ steps.commit.outputs.changed }}" = "all" ]; then node scripts/indexnow.mjs all; else node scripts/indexnow.mjs; fi
