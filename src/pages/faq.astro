@@ -1,17 +1,25 @@
 ---
 import Base from '../layouts/Base.astro';
+import KeyFacts from '../components/KeyFacts.astro';
 import { pages, articleLd } from '../content/index.js';
 import { site, facts } from '../lib/site.js';
 
 const path = '/faq/';
 const title = 'Moon.com FAQ: bonus, fees, countries, KYC, withdrawals';
 const description = 'Short answers to the questions people ask about Moon.com: the deposit bonus, promo codes, fees, restricted countries, KYC, withdrawals, leverage and the app.';
+const keyFacts = [
+  'The deposit bonus is 100% on a first deposit of $1 to $500, unlocked by a profit of 1.5 times the deposit.',
+  'Identity documents are submitted before a first deposit and approved before a withdrawal.',
+  'Leverage goes up to 1000x on all 49 markets.',
+  'Rakeback is 3.5% of the fees you pay.',
+];
 const groups = pages.filter((p) => p.faq && p.faq.length).map((p) => ({ h: p.crumb || p.h1.split(':')[0], href: `/${p.slug}/`, items: p.faq }));
 ---
 
 <Base title={title} description={description} path={path} updated={facts.readAt} crumbs={[{ name: 'FAQ', path }]} jsonld={[articleLd({ title, description, path, updated: facts.readAt }, site)]}>
   <h1>Moon.com questions, short answers</h1>
   <p class="lede">Each answer is taken from the page that covers the subject in full, with its sources.</p>
+  <KeyFacts items={keyFacts} />
   {
     groups.map((g) => (
       <section>

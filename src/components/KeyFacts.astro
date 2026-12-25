@@ -1,0 +1,17 @@
+---
+// Each fact repeats something already written on the same page. scripts/qa.mjs checks the numbers.
+const { items = [] } = Astro.props;
+---
+
+{
+  items.length > 0 && (
+    <section class="key" aria-labelledby="key-h">
+      <h2 id="key-h">Key facts</h2>
+      <ul>
+        {items.map((t) => (
+          <li>{t}</li>
+        ))}
+      </ul>
+    </section>
+  )
+}

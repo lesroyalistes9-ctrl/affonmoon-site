@@ -1,11 +1,11 @@
 // Non-brand comparison pages. Every figure was re-read on the operator's own documentation on 25 December 2026.
 const U = '2026-12-25';
 
-const table = `<div class="table-scroll"><table>
+const table = `<div class="table-scroll words"><table>
 <caption>Top leverage tier of each product, a $100 stake on Bitcoin. "Kept" is the share of the raw gain (stake x leverage x move) left after the product's charge on the win. For products other than Moon and Papertrade it is our arithmetic from the rule each operator publishes. Funding or holding fees, execution fees, spread and slippage are not in the "kept" figure.</caption>
 <thead><tr><th>Product</th><th>Type</th><th class="num">Top leverage</th><th>Charge on a win</th><th class="num">Kept on a +0.10% win</th><th>Other costs to know</th></tr></thead>
 <tbody>
-<tr><th scope="row">Moon.com</th><td>Bets against the house</td><td class="num">1000x, 49 markets</td><td>Performance fee that shrinks as the move grows</td><td class="num">44.6%</td><td>1% of the stake to open. Holding fee after 8 hours. Bust after a 0.10% move</td></tr>
+<tr class="hl"><th scope="row">Moon.com</th><td>Bets against the house</td><td class="num">1000x, 49 markets</td><td>Performance fee that shrinks as the move grows</td><td class="num">44.6%</td><td>1% of the stake to open. Holding fee after 8 hours. Bust after a 0.10% move</td></tr>
 <tr><th scope="row">Papertrade</th><td>Synthetic perps against a pool</td><td class="num">1000x, BTC and ETH</td><td>Price-impact haircut, then a 2% win fee</td><td class="num">72.4%</td><td>Bust after about 0.052%</td></tr>
 <tr><th scope="row">Aster 1001x</th><td>Perp DEX against a pool</td><td class="num">1001x, BTC only</td><td>15% of profit, never less than 0.03% of position size. Net profit capped near 300% of the stake</td><td class="num">about 70%</td><td>$0.20 to $0.50 execution fee to open. Funding. The closing-fee floor applies to any close by the formula</td></tr>
 <tr><th scope="row">Veranta Upside Perps</th><td>Perp DEX against a vault</td><td class="num">1000x, BTC and ETH</td><td>Profit share: you keep 75% at least, up to 95% on very large gains</td><td class="num">75%</td><td>No fee on a losing trade. Funding applies. Closed at a loss of 85% of the stake</td></tr>
@@ -17,13 +17,21 @@ export default [
   {
     slug: '1000x-leverage-platforms',
     crumb: '1000x platforms compared',
-    title: '1000x leverage crypto platforms compared: real cost of a win',
+    title: "1000x leverage crypto exchanges and platforms: what a win costs",
     h1: '1000x leverage: where it exists and what a win really costs',
-    description: 'Six products that offer about 1000x on Bitcoin: Moon.com, Papertrade, Aster, Veranta, Aark and LeverUp. What each keeps of a small win, from their own docs.',
+    description: "1000x leverage crypto exchanges and platforms: Moon.com, Papertrade, Aster, Veranta, Aark and LeverUp. What a Bitcoin win costs on all six, from their own docs.",
     lede: 'Products that offer 1000x on Bitcoin do not price it like an ordinary trade. Most of the cost is a share of your wins, and that share is largest exactly where 1000x bets live: on moves of a tenth of a percent. Here are six of them, read on their own documentation.',
     checked: 'Checked 25 December 2026 against each operator\'s documentation',
+    bar: true,
+    keyFacts: [
+      "We read the documentation of six products that offer about 1000x on Bitcoin.",
+      "On a +0.10% Bitcoin win, the share of the raw gain kept runs from 30% to 80% depending on the product. On Moon.com it is 44.6%.",
+      "At 1000x, Moon busts after a 0.10% move and Papertrade after about 0.052%.",
+      "The \"kept\" figures leave out funding, holding fees, execution fees, spread and slippage.",
+    ],
     updated: U,
     offer: 'bottom',
+    offerAfter: 3,
     sections: [
       { h2: 'Six ways to charge for 1000x', html: table },
       {
@@ -61,13 +69,21 @@ export default [
   {
     slug: 'rollbit-futures-alternative',
     crumb: 'Rollbit futures alternative',
-    title: 'Rollbit crypto futures closed: where 1000x still exists',
+    title: "Rollbit futures closed: alternatives with 1000x leverage (2026)",
     h1: 'Rollbit closed its crypto futures. Where the same kind of bet still exists',
-    description: 'Rollbit retired Crypto Futures and the Crypto Portfolio on 23 December 2026. What its notice says, and how Moon.com and the on-chain 1000x products compare.',
+    description: "Rollbit futures closed on 23 December 2026, with the Crypto Portfolio. What the notice says, and alternatives with 1000x leverage: Moon.com and on-chain products.",
     lede: 'Rollbit retired Crypto Futures and its Crypto Portfolio on 23 December 2026 at 08:31 UTC, as part of what it calls Rollbit 2.0. If you used them to bet on coin prices, here is what the notice says and where that kind of product is still offered.',
     checked: 'Checked 25 December 2026 against Rollbit\'s help centre notice',
+    bar: true,
+    keyFacts: [
+      "Rollbit's Crypto Futures and Crypto Portfolio closed on 23 December 2026 at 08:31 UTC.",
+      "Positions still open were closed at the market price and credited to the balance.",
+      "Moon.com offers the same kind of bet on 49 markets, up to 1000x.",
+      "Moon asks for identity documents before a deposit and bars 42 jurisdictions.",
+    ],
     updated: U,
     offer: 'bottom',
+    offerAfter: 2,
     sections: [
       {
         h2: 'What Rollbit announced',
@@ -84,7 +100,7 @@ export default [
 <div class="table-scroll"><table>
 <thead><tr><th></th><th>Moon.com</th></tr></thead>
 <tbody>
-<tr><th scope="row">Markets at 1000x</th><td>49: 21 coins, 17 stocks, Nasdaq 100, S&amp;P 500, gold, silver, oil, two forex pairs, two RNG coins</td></tr>
+<tr><th scope="row">Markets at 1000x</th><td>49: 21 coins, 17 stocks, Nasdaq 100, S&amp;P 500, gold, silver, platinum, palladium, oil, two forex pairs, two RNG coins</td></tr>
 <tr><th scope="row">Fees</th><td>1% of the stake to open, then a performance fee on wins. No choice between fee types</td></tr>
 <tr><th scope="row">What a win keeps</th><td>44.6% of the raw gain on a +0.10% Bitcoin move, 74.3% on +1%</td></tr>
 <tr><th scope="row">Bust</th><td>When the loss equals the stake: 0.10% at 1000x</td></tr>

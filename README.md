@@ -6,6 +6,8 @@ Source of [affonmoon.com](https://affonmoon.com): an independent reference on Mo
 - Open data: https://affonmoon.com/data/moon.json
 - Change log: https://affonmoon.com/changelog/
 - Daily check: `scripts/monitor.mjs`, run by GitHub Actions (`.github/workflows/monitor.yml`). A fingerprint of every tracked Moon page (one hash per line, not the text) is kept in `monitor/snapshots/`, so a change is detected without republishing Moon's pages.
+- Look: `docs/brand.md` is the design contract (light by default, dark on request, self-hosted fonts, no external requests). Share images are drawn by `node scripts/og.mjs` from `src/lib/og.js`, by hand, after a build.
+- Checks: `node scripts/qa.mjs` on the built site, `node scripts/textdump.mjs` to compare the visible text of two builds.
 
 AffOnMoon is an independent Moon.com partner desk. It is not Moon.com. Links to Moon.com are affiliate links. Data is free to reuse with attribution (CC BY 4.0).
 

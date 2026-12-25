@@ -3,36 +3,46 @@ import Base from '../layouts/Base.astro';
 import Offer from '../components/Offer.astro';
 import Sources from '../components/Sources.astro';
 import Faq from '../components/Faq.astro';
+import KeyFacts from '../components/KeyFacts.astro';
 import { faqLd, articleLd } from '../content/index.js';
 import { site, mk, facts, readings } from '../lib/site.js';
 
 const path = '/calculator/';
-const title = 'Moon.com calculator: payout after fees, bust price, bonus unlock';
-const description = 'Three Moon.com calculators built on readings of Moon\'s own fee window: what a win pays after fees on any of 49 markets, your bust price, and the bonus profit target.';
+const title = "Moon.com calculator: 1000x leverage payout after fees, bust price";
+const description = "Moon.com calculator: three tools built on Moon's own fee window. A 1000x leverage payout after fees on any of 49 markets, your bust price, the bonus profit target.";
 const faq = [
   { q: 'How accurate is this Moon.com calculator?', a: 'At the eight price moves we read in Moon\'s fee window the payout is exact for the reading date. Between them it is interpolated, so treat it as an estimate. Moon\'s own Fees window is the reference before you bet.' },
   { q: 'How do I calculate my liquidation price on Moon?', a: 'Divide 100% by your leverage to get the distance. Going Up, the liquidation price is the entry price minus that percentage. Going Down, it is the entry price plus it.' },
   { q: 'How much profit do I need to unlock the Moon deposit bonus?', a: '1.5 times your deposit. A $200 deposit gets a $200 bonus and unlocks at $300 of profit.' },
+  { q: 'How do I calculate a 1000x leverage payout on Moon.com?', a: "Multiply the wager by the leverage and by the price move: that is the raw gain. Then apply the share kept, which comes from our readings of Moon's fee window and depends on the market and the size of the move, not on the wager or the leverage. The payout is capped at the market's max profit." },
+];
+const keyFacts = [
+  'Three tools: the payout of a win after fees, the bust price, and what unlocks the deposit bonus.',
+  "The payout is exact at the eight price moves we read in Moon's fee window, and an estimate between them.",
+  'The distance to a bust is 100% divided by your leverage.',
+  'A $200 deposit gets a $200 bonus and unlocks at $300 of profit.',
+  'Nothing you type leaves your browser.',
 ];
 const data = { moves: mk.moves, curves: Object.fromEntries(Object.entries(mk.curves).map(([k, v]) => [k, v.pnl])), markets: mk.markets.map((m) => [m.t, m.n, m.cv, m.mp]), bonus: facts.bonus };
 ---
 
-<Base title={title} description={description} path={path} updated={mk.readAt} crumbs={[{ name: 'Calculator', path }]} jsonld={[articleLd({ title, description, path, updated: mk.readAt }, site), faqLd(faq)]}>
+<Base title={title} description={description} path={path} updated={mk.readAt} crumbs={[{ name: 'Calculator', path }]} jsonld={[articleLd({ title, description, path, updated: mk.readAt }, site), faqLd(faq)]} bar>
   <h1>Moon.com calculators</h1>
   <p class="lede">Work out a bet before you place it: what a win pays once Moon has taken its fee, where the bet busts, and what the deposit bonus asks of you.</p>
   <p class="checked">Built on Moon's fee window as read on {readings}</p>
+  <KeyFacts items={keyFacts} />
 
   <section class="tool" id="payout" aria-labelledby="t1">
-    <h3 id="t1">What a win pays after fees</h3>
-    <div class="row">
+    <h2 id="t1">What a win pays after fees</h2>
+    <div class="row four">
       <label>Market <select id="c-market"></select></label>
       <label>Wager ($) <input id="c-wager" type="number" min="1" step="1" value="100" inputmode="decimal" /></label>
       <label>Leverage (1 to 1000) <input id="c-lev" type="number" min="1" max="1000" step="1" value="1000" inputmode="numeric" /></label>
       <label>Price move in your favour (%) <input id="c-move" type="number" min="0.01" max="10" step="0.01" value="0.1" inputmode="decimal" /></label>
     </div>
     <div class="out" aria-live="polite">
+      <div class="main"><span>Paid out after Moon's fee</span><output id="o-pay"></output></div>
       <div><span>Raw gain</span><output id="o-raw"></output></div>
-      <div><span>Paid out after Moon's fee</span><output id="o-pay" class="up"></output></div>
       <div><span>Share kept</span><output id="o-kept"></output></div>
       <div><span>Opening fee, charged either way</span><output id="o-open"></output></div>
       <div><span>Bust if the price moves against you by</span><output id="o-bust"></output></div>
@@ -41,29 +51,29 @@ const data = { moves: mk.moves, curves: Object.fromEntries(Object.entries(mk.cur
   </section>
 
   <section class="tool" id="bust" aria-labelledby="t2">
-    <h3 id="t2">Bust price</h3>
+    <h2 id="t2">Bust price</h2>
     <div class="row">
       <label>Entry price <input id="b-entry" type="number" min="0" step="any" value="50000" inputmode="decimal" /></label>
       <label>Leverage <input id="b-lev" type="number" min="1" max="1000" step="1" value="1000" inputmode="numeric" /></label>
       <label>Direction <select id="b-dir"><option value="up">Up</option><option value="down">Down</option></select></label>
     </div>
     <div class="out" aria-live="polite">
-      <div><span>Liquidation price</span><output id="o-liq"></output></div>
+      <div class="main"><span>Liquidation price</span><output id="o-liq"></output></div>
       <div><span>Distance from entry</span><output id="o-dist"></output></div>
     </div>
     <p class="small">Moon closes a bet when its loss equals the wager. We checked the rule in the bet panel at 100x: the liquidation price sat exactly 1.00% from entry. The terms say a bust can execute at a worse price than displayed.</p>
   </section>
 
   <section class="tool" id="bonus" aria-labelledby="t3">
-    <h3 id="t3">Deposit bonus: what unlocks it</h3>
+    <h2 id="t3">Deposit bonus: what unlocks it</h2>
     <div class="row">
       <label>First deposit ($1 to $500) <input id="d-dep" type="number" min="1" max="500" step="1" value="100" inputmode="decimal" /></label>
     </div>
     <div class="out" aria-live="polite">
+      <div class="main"><span>Profit needed to unlock</span><output id="o-target"></output></div>
       <div><span>Bonus added</span><output id="o-bonus"></output></div>
       <div><span>Starting balance</span><output id="o-start"></output></div>
       <div><span>Largest single bet</span><output id="o-maxbet"></output></div>
-      <div><span>Profit needed to unlock</span><output id="o-target"></output></div>
       <div><span>Balance at unlock</span><output id="o-unlock"></output></div>
     </div>
     <p class="small">Terms of the partner offer: 100% of a first deposit of $1 to $500, unlocked at a profit of 1.5 times the deposit, bets capped at 25% of the deposit meanwhile. <a href="/bonus/">Full conditions</a>.</p>

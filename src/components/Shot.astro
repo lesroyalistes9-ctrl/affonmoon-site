@@ -1,0 +1,54 @@
+---
+// A real screenshot of Moon.com with its caption. What each one shows is recorded in src/assets/moon/manifest.json.
+import { Image } from 'astro:assets';
+import screen from '../assets/moon/bet-screen-btc.png';
+import panel from '../assets/moon/bet-panel-btc.png';
+import fee010 from '../assets/moon/fee-btc-010.png';
+import fee100 from '../assets/moon/fee-btc-100.png';
+import fee500 from '../assets/moon/fee-btc-500.png';
+
+const { kind, first = true } = Astro.props;
+const load = first ? { loading: 'eager', decoding: 'async' } : { loading: 'lazy', decoding: 'async' };
+const fees = [
+  [fee010, '+0.10%', '+$44.58', '1.45x'],
+  [fee100, '+1.00%', '+$743.18', '8.43x'],
+  [fee500, '+5.00%', '+$4,087.87', '41.88x'],
+];
+---
+
+{
+  kind === 'screen' && (
+    <figure class="shot screen">
+      <Image src={screen} widths={[480, 720, 1080, 1400]} sizes="(max-width: 44rem) calc(100vw - 2rem), 42rem" format="webp" quality={72} {...load} alt="Moon's bet screen on Bitcoin, with a live chart on the left and the bet panel at 100x on the right" />
+      <figcaption>
+        Moon's bet screen on Bitcoin: live chart, bet panel at 100x with Liquidation Price $48,941.425 against a price of $49,435.783 (exactly 1% below), Up and Down buttons, Place Bet. Screenshot taken on 26 December 2026.
+      </figcaption>
+    </figure>
+  )
+}
+{
+  kind === 'panel' && (
+    <figure class="shot panel">
+      <Image src={panel} width={432} format="webp" quality={80} {...load} alt="Moon's bet panel with the wager, the leverage slider at 100x, the liquidation price and the Up and Down buttons" />
+      <figcaption>
+        Moon's bet panel: wager, leverage slider 1x to 1000x, liquidation price, Up/Down, Risk Settings, View Moon Fees, Place Bet. The liquidation price shown at 100x, $48,941.425, is exactly 1% below the price shown on the same screen, $49,435.783. Screenshot taken on 26 December 2026.
+      </figcaption>
+    </figure>
+  )
+}
+{
+  kind === 'fees' && (
+    <figure class="shot">
+      <ul class="shot-row" tabindex="0" aria-label="Three screenshots of Moon's Fees window">
+        {fees.map(([img, move, pnl, multi], i) => (
+          <li>
+            <Image src={img} widths={[300, 560, 808]} sizes="(max-width: 45rem) 17rem, 18rem" format="webp" quality={72} {...(i === 0 ? load : { loading: 'lazy', decoding: 'async' })} alt={`Moon's Fees window, ROI Fee tab, Bitcoin, wager $100, leverage 1000x, price move ${move}: Profit & Loss ${pnl}, Multi ${multi}`} />
+          </li>
+        ))}
+      </ul>
+      <figcaption>
+        Moon's Fees window, ROI Fee tab, Bitcoin, wager $100, leverage 1000x. Profit & Loss reads +$44.58 at +0.10%, +$743.18 at +1.00% and +$4,087.87 at +5.00%: the same numbers as the Paid out column of the table. Screenshot taken on 26 December 2026.
+      </figcaption>
+    </figure>
+  )
+}

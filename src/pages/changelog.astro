@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import KeyFacts from '../components/KeyFacts.astro';
 import { articleLd } from '../content/index.js';
 import { site, changelog, fmtDate, src } from '../lib/site.js';
 import state from '../../monitor/state.json';
@@ -9,6 +10,12 @@ const title = 'Moon.com change log: what changed and when';
 const description = 'A dated log of changes at Moon.com: terms, fees, markets, bonuses, VIP and help-centre pages. Built from a daily automatic comparison of Moon\'s public pages.';
 const entries = [...changelog].sort((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
 const kinds = { change: 'Change', reading: 'Reading', baseline: 'Baseline', detected: 'Detected' };
+const keyFacts = [
+  "A script compares Moon's public pages with the previous day's copy, once a day.",
+  "Moon's terms and risk disclosure both show 15 September 2026 as their last update at our baseline.",
+  'At the baseline, the terms listed 42 prohibited jurisdictions and Moon listed 49 markets.',
+  'A 100% first-deposit bonus appeared on partner links on 16 December 2026.',
+];
 const lastRun = state.lastRun ? fmtDate(state.lastRun) : null;
 const tracked = state.ok ?? Object.keys(state.sources || {}).length;
 ---
@@ -17,6 +24,9 @@ const tracked = state.ok ?? Object.keys(state.sources || {}).length;
   <h1>Moon.com change log</h1>
   <p class="lede">Moon edits its pages without announcing it. This log records what changed and on which day, from a daily automatic comparison of its public pages.</p>
   {lastRun && <p class="checked">Last automatic check: {lastRun} (UTC), {tracked} Moon pages compared</p>}
+  <KeyFacts items={keyFacts} />
+
+  <h2>All entries, newest first</h2>
 
   <ul class="log">
     {

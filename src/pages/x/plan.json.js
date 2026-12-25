@@ -14,7 +14,7 @@ export function GET() {
     { id: 'kyc', url: '/kyc/', fact: 'Moon.com is not a no-KYC site: its help centre says identity documents must be submitted before a first deposit and approved before a withdrawal.' },
     { id: 'countries', url: '/countries/', fact: `Moon.com's terms name ${facts.counts.prohibited} prohibited jurisdictions, including the US, the UK, France, Germany, Australia and Ontario. A VPN is a breach of the terms.` },
     { id: 'withdraw', url: '/withdrawal/', fact: 'Moon.com withdrawals leave in the asset of your last deposit, and the deposit must be wagered once first.' },
-    { id: 'markets', url: '/markets/', fact: `Moon.com lists ${facts.counts.markets} markets at up to 1000x: 21 cryptocurrencies, 17 stocks, the Nasdaq 100 and S&P 500, gold, silver, oil, EUR/USD, GBP/USD and two RNG coins.` },
+    { id: 'markets', url: '/markets/', fact: `Moon.com lists ${facts.counts.markets} markets at up to 1000x: 21 cryptocurrencies, 17 stocks, the Nasdaq 100 and S&P 500, gold, silver, platinum, palladium, oil, EUR/USD, GBP/USD and two RNG coins.` },
     { id: 'max-profit', url: '/markets/', fact: 'Every Moon.com market caps the profit of a single bet: $200,000 on Bitcoin, $80,000 on gold, $12,500 on Hedera.' },
     { id: 'holding', url: '/leverage/', fact: "Moon.com's interface text states a 2 basis point holding fee every 8 hours, and that a bet closes if those fees reach the wager." },
     { id: 'rakeback', url: '/vip/', fact: `Rakeback on Moon.com returns ${facts.bonus.rakebackPct}% of the fees you pay, on winning and losing bets. It is on from the first bet through a partner link, otherwise from Bronze VIP.` },

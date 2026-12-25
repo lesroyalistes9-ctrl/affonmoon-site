@@ -3,6 +3,9 @@ import Base from '../layouts/Base.astro';
 import Offer from '../components/Offer.astro';
 import Sources from '../components/Sources.astro';
 import Faq from '../components/Faq.astro';
+import KeyFacts from '../components/KeyFacts.astro';
+import Shot from '../components/Shot.astro';
+import Video from '../components/Video.astro';
 import { pages, faqLd, articleLd } from '../content/index.js';
 import { site, facts } from '../lib/site.js';
 
@@ -11,22 +14,27 @@ export function getStaticPaths() {
 }
 
 const { p } = Astro.props;
+const shots = { leverage: 'panel', 'how-it-works': 'screen' }; // screenshot placed after the first section
+const scrollable = (html) => html.replaceAll('<div class="table-scroll', '<div tabindex="0" role="group" aria-label="Table" class="table-scroll');
 const path = `/${p.slug}/`;
 const crumbs = [{ name: p.crumb || p.h1.split(':')[0], path }];
 const jsonld = [articleLd({ title: p.title, description: p.description, path, updated: p.updated }, site), faqLd(p.faq)];
+if (p.video) jsonld.push({ '@context': 'https://schema.org', '@type': 'VideoObject', name: p.video.title, description: p.video.description, thumbnailUrl: [`${site.url}/video/${p.video.slug}.jpg`], uploadDate: p.video.uploaded, duration: p.video.duration, contentUrl: `${site.url}/video/${p.video.slug}.mp4`, inLanguage: 'en' });
 ---
 
-<Base title={p.title} description={p.description} path={path} updated={p.updated} crumbs={crumbs} jsonld={jsonld} noindex={p.noindex}>
+<Base title={p.title} description={p.description} path={path} updated={p.updated} crumbs={crumbs} jsonld={jsonld} noindex={p.noindex} bar={p.bar}>
   <h1>{p.h1}</h1>
   <p class="lede">{p.lede}</p>
   {p.checked && <p class="checked">{p.checked}</p>}
+  <KeyFacts items={p.keyFacts} />
   {p.offer === 'top' && <Offer />}
+  {p.video && <Video v={p.video} />}
 
   {
     p.assetsTable && (
       <>
         <h2>The 20 assets Moon accepts</h2>
-        <div class="table-scroll">
+        <div class="table-scroll long" tabindex="0" role="group" aria-label="Table">
           <table>
             <thead>
               <tr>
@@ -54,7 +62,7 @@ const jsonld = [articleLd({ title: p.title, description: p.description, path, up
     p.vipTable && (
       <>
         <h2>The levels</h2>
-        <div class="table-scroll">
+        <div class="table-scroll words" tabindex="0" role="group" aria-label="Table">
           <table>
             <thead>
               <tr>
@@ -79,15 +87,19 @@ const jsonld = [articleLd({ title: p.title, description: p.description, path, up
   }
 
   {
-    p.sections.map((s) => (
-      <section>
-        <h2 id={s.id}>{s.h2}</h2>
-        <Fragment set:html={s.html} />
-      </section>
+    p.sections.map((s, i) => (
+      <>
+        <section>
+          <h2 id={s.id}>{s.h2}</h2>
+          <Fragment set:html={scrollable(s.html)} />
+        </section>
+        {i === 0 && shots[p.slug] && <Shot kind={shots[p.slug]} />}
+        {p.offerAfter === i + 1 && <Offer />}
+      </>
     ))
   }
 
-  {p.offer === 'bottom' && <Offer />}
+  {p.offer === 'bottom' && !p.offerAfter && <Offer />}
   <Faq items={p.faq} />
   {p.sources.length > 0 && <Sources ids={p.sources} />}
 </Base>

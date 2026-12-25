@@ -1,0 +1,30 @@
+{
+ "capturedAt": "2026-12-25T19:52Z (26 December 2026, 02:52 Bangkok)",
+ "note": "Real screenshots of moon.com taken in the owner's logged-in browser. No personal data: balance line hidden, header cropped. Use only as labelled evidence figures, never as decoration, never edited to change a number.",
+ "files": {
+  "fee-btc-010.png": {
+   "w": 808,
+   "h": 1133,
+   "shows": "Moon's Fees window, ROI Fee tab, Bitcoin, wager $100, leverage 1000x, price move +0.10%: Profit & Loss +$44.58, Multi 1.45x, Max Profit for BTC $200,000",
+   "url": "https://moon.com/crypto/bitcoin"
+  },
+  "fee-btc-100.png": {
+   "w": 808,
+   "h": 1133,
+   "shows": "Same window at +1.00%: Profit & Loss +$743.18, Multi 8.43x"
+  },
+  "fee-btc-500.png": {
+   "w": 808,
+   "h": 1133,
+   "shows": "Same window at +5.00%: Profit & Loss +$4,087.87, Multi 41.88x"
+  },
+  "bet-screen-btc.png": {
+   "w": 1400,
+   "h": 853,
+   "shows": "Moon's bet screen on Bitcoin: live chart, bet panel at 100x with Liquidation Price $48,941.425 against a price of $49,435.783 (exactly 1% below), Up and Down buttons, Place Bet"
+  },
+  "bet-panel-btc.png": {
+   "shows": "Crop of the bet panel only: wager, leverage slider 1x to 1000x, liquidation price, Up/Down, Risk Settings, View Moon Fees, Place Bet"
+  }
+ }
+}

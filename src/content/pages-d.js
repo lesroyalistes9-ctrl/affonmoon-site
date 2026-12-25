@@ -34,6 +34,12 @@ export default [
     description: 'Plain definitions of the terms used on Moon.com: wager, leverage, liquidation price, opening fee, performance fee, holding fee, rakeback, flip, RNG coin.',
     lede: 'The words Moon uses on its bet screen, and two of our own, each in a sentence or two.',
     checked: 'Checked 25 December 2026 against Moon\'s glossary, help centre and interface text',
+    keyFacts: [
+      "A bust loses the whole wager, never more.",
+      "The liquidation price sits 0.1% from your entry at 1000x.",
+      "The opening fee is 1% of the wager, not of the leveraged position.",
+      "Rakeback returns 3.5% of the fees you pay.",
+    ],
     updated: U,
     offer: false,
     sections: [

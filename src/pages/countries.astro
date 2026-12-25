@@ -2,12 +2,13 @@
 import Base from '../layouts/Base.astro';
 import Sources from '../components/Sources.astro';
 import Faq from '../components/Faq.astro';
+import KeyFacts from '../components/KeyFacts.astro';
 import { faqLd, articleLd } from '../content/index.js';
 import { site, facts, fmtDate, pagesRead } from '../lib/site.js';
 
 const path = '/countries/';
-const title = 'Moon.com restricted countries: the 42 barred, and a checker';
-const description = 'Moon.com bars 42 jurisdictions in its terms, including the US, UK, France, Germany, Australia and Ontario. Full list, a country checker and the VPN rule.';
+const title = "Moon.com countries: where it is available, the 42 barred, checker";
+const description = "Moon.com countries: where it is available and the 42 barred in its terms, with the US, UK, France, Germany, Australia and Ontario. Full list, checker and VPN rule.";
 const regions = {
   Europe: ['AT', 'BE', 'HR', 'CY', 'CZ', 'DK', 'FR', 'DE', 'GR', 'IT', 'LT', 'MT', 'NL', 'PL', 'PT', 'RS', 'SK', 'ES', 'SE', 'GB'],
   Americas: ['KY', 'CO', 'CU', 'CW', 'MX', 'CA-ON', 'PE', 'US'],
@@ -17,26 +18,36 @@ const regions = {
 };
 const name = Object.fromEntries(facts.prohibited);
 const faq = [
-  { q: 'Is Moon.com available in the US?', a: 'No. The United States is on the list of prohibited jurisdictions in section 3.2 of Moon\'s terms.' },
-  { q: 'Is Moon.com available in the UK?', a: 'No. The United Kingdom is on the prohibited list.' },
-  { q: 'Is Moon.com available in Canada?', a: 'Ontario is the only part of Canada named on the prohibited list. The terms also bar any place that requires a local licence Moon does not hold, so being unnamed is not a promise of access.' },
-  { q: 'Is Moon.com available in Australia?', a: 'No. Australia is on the prohibited list.' },
-  { q: 'Is Moon.com available in the UAE or Dubai?', a: 'The United Arab Emirates is not among the 42 named jurisdictions. The catch-all clause on local licensing still applies, and Moon decides at sign-up and at identity verification.' },
+  { q: "Is Moon.com available in the US?", a: "No. The United States is one of the 42 prohibited jurisdictions named in section 3.2 of Moon's terms, dated 15 September 2026. The terms treat the use of a VPN to get around the list as a breach." },
+  { q: "Is Moon.com available in the UK?", a: "No. The United Kingdom is on the same list of 42 prohibited jurisdictions." },
+  { q: "Is Moon.com available in Australia?", a: "No. Australia is on the list of 42 prohibited jurisdictions." },
+  { q: "Is Moon.com available in Canada?", a: "Ontario is on the list. No other Canadian province is named. The terms also exclude any place that requires a local licence Moon does not hold, so the list alone does not settle it for the rest of Canada." },
+  { q: "Is Moon.com available in the UAE or Dubai?", a: "The United Arab Emirates is not among the 42 names. The terms also exclude any country under comprehensive sanctions and any country that requires a local licence Moon does not hold. We have not checked the rules of the UAE and we do not say Moon is open there." },
+  { q: "Is Moon.com available in Jamaica or Argentina?", a: "Neither is among the 42 names. The same two catch-all clauses apply, and we have not checked local rules. A country can be absent from the list and still be excluded." },
+  { q: "Where is Moon.com available?", a: "Moon publishes a list of where it is not available, not a list of where it is. The list has 42 names, plus sanctioned countries and countries that require a local licence Moon does not hold. Use the checker on this page for your country." },
   { q: 'Can I use a VPN to access Moon.com?', a: 'The terms treat a VPN, a proxy, a false address or a nominee as a material breach. Moon can suspend or close the account and, where the law allows, keep promotional funds. Documents must be submitted before a first deposit and approved before a withdrawal, so a VPN does not get money back out.' },
+];
+const keyFacts = [
+  `Section 3.2 of Moon's terms names ${facts.counts.prohibited} prohibited jurisdictions.`,
+  'The United States, the United Kingdom, France, Germany and Australia are among them.',
+  'In Canada, only Ontario is named.',
+  'The list applies to residents and to nationals.',
+  'A country that is not named can still be refused under the sanctions and local-licence clauses.',
 ];
 const codes = 'AF AX AL DZ AS AD AO AI AG AR AM AW AU AT AZ BS BH BD BB BY BE BZ BJ BM BT BO BA BW BR BN BG BF BI KH CM CA CV KY CF TD CL CN CO KM CG CD CR CI HR CU CW CY CZ DK DJ DM DO EC EG SV GQ ER EE SZ ET FJ FI FR GF PF GA GM GE DE GH GI GR GL GD GP GU GT GG GN GW GY HT HN HK HU IS IN ID IR IQ IE IM IL IT JM JP JE JO KZ KE KI KP KR KW KG LA LV LB LS LR LY LI LT LU MO MG MW MY MV ML MT MH MQ MR MU MX FM MD MC MN ME MA MZ MM NA NR NP NL NC NZ NI NE NG MK NO OM PK PW PS PA PG PY PE PH PL PT PR QA RE RO RU RW KN LC VC WS SM ST SA SN RS SC SL SG SX SK SI SB SO ZA SS ES LK SD SR SE CH SY TW TJ TZ TH TL TG TO TT TN TR TM TC UG UA AE GB US UY UZ VU VE VN VG VI YE ZM ZW';
 const barred = facts.prohibited.map(([c]) => c);
 ---
 
 <Base title={title} description={description} path={path} updated={facts.readAt} crumbs={[{ name: 'Countries', path }]} jsonld={[articleLd({ title, description, path, updated: facts.readAt }, site), faqLd(faq)]}>
-  <h1>Moon.com restricted countries</h1>
+  <h1>Moon.com countries: where it is and is not available</h1>
   <p class="lede">
     Section 3.2 of Moon's terms names {facts.counts.prohibited} prohibited jurisdictions. If you live in one, or hold its nationality, Moon does not accept you. Identity documents have to be sent before a first deposit and approved before a withdrawal.
   </p>
   <p class="checked">Read on {pagesRead} in the terms dated {fmtDate(facts.operator.termsUpdated)}</p>
+  <KeyFacts items={keyFacts} />
 
   <section class="tool" aria-labelledby="chk">
-    <h3 id="chk">Check a country</h3>
+    <h2 id="chk">Check a country</h2>
     <div class="row">
       <label>Where do you live? <select id="cc"><option value="">Choose a country</option></select></label>
     </div>
@@ -45,7 +56,7 @@ const barred = facts.prohibited.map(([c]) => c);
   </section>
 
   <h2>The {facts.counts.prohibited} named jurisdictions</h2>
-  <div class="table-scroll">
+  <div class="table-scroll" tabindex="0" role="group" aria-label="Table">
     <table>
       <thead><tr><th>Region</th><th class="num">Count</th><th>Jurisdictions</th></tr></thead>
       <tbody>

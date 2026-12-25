@@ -40,7 +40,40 @@ for (const f of files) {
   }
   for (const m of body.matchAll(/<a [^>]*href="\/go\/moon\/"[^>]*>/g)) if (!/rel="sponsored nofollow noopener"/.test(m[0])) errors.push(`${rel}: /go/ link without rel sponsored`);
 }
-for (const f of ['robots.txt', 'llms.txt', 'llms-full.txt', 'data/moon.json', 'data/changelog.json', 'feed.xml', 'sitemap-index.xml', 'x/plan.json', '_redirects', 'favicon.svg']) if (!existsSync(join(DIST, f))) errors.push(`missing ${f}`);
+// Key facts repeat the page: every number in the list must also be written elsewhere in the main text.
+const numbers = (t) => t.match(/\$?\d[\d,]*(?:\.\d+)?(?:%|x\b)?/g)?.map((n) => n.replace(/,$/, '')) || [];
+const plain = (h) => h.replace(/<[^>]+>/g, ' ').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ');
+for (const f of files) {
+  const rel = f.slice(DIST.length - 1).replace(/index\.html$/, '');
+  const html = readFileSync(f, 'utf8');
+  const markup = html.replace(/<script[\s\S]*?<\/script>/g, ' ');
+  const main = (markup.match(/<main[\s\S]*?<\/main>/) || [''])[0];
+  const KEY = /<section class="key"[\s\S]*?<\/section>/g;
+  const lists = main.match(KEY) || [];
+  if (lists.length > 1) errors.push(`${rel}: more than one key-facts list`);
+  const rest = new Set(numbers(plain(main.replace(KEY, ' '))));
+  for (const l of lists) {
+    for (const n of numbers(plain(l))) if (!rest.has(n)) errors.push(`${rel}: key-facts number ${n} is not in the page text`);
+    const count = (l.match(/<li[\s>]/g) || []).length;
+    if (count < 3 || count > 5) errors.push(`${rel}: ${count} key facts (3 to 5 expected)`);
+  }
+  for (const m of markup.matchAll(/<img\b[^>]*>/g)) for (const a of ['alt', 'width', 'height']) if (!new RegExp(`\\s${a}(=|\\s|>|/)`).test(m[0])) errors.push(`${rel}: <img> without ${a}: ${m[0].slice(0, 90)}`);
+  const offers = (main.match(/<aside class="offer"/g) || []).length;
+  if (offers > 1) errors.push(`${rel}: ${offers} offer blocks in the main content`);
+  for (const m of html.matchAll(/<(script|link)\b[^>]*\b(?:src|href)="((?:https?:)?\/\/[^"]+)"[^>]*>/g)) {
+    if (m[1] === 'script' || /rel="(stylesheet|preload|modulepreload|preconnect|dns-prefetch|icon)"|\.(woff2?|ttf|otf|css|js)\b/.test(m[0])) errors.push(`${rel}: external ${m[1]} ${m[2]}`);
+  }
+  if (/@import\s+(url\()?['"]?(https?:)?\/\/|url\(['"]?(https?:)?\/\//.test(html)) errors.push(`${rel}: external resource in inline CSS`);
+  if (/\u2014|&mdash;|&#8212;|&#x2014;/i.test(html)) errors.push(`${rel}: em dash`);
+  const og = (html.match(/<meta property="og:image" content="https:\/\/affonmoon\.com([^"]+)"/) || [])[1];
+  if (!og || !existsSync(join(DIST, og))) errors.push(`${rel}: share image missing (${og})`);
+}
+for (const f of readdirSync(join(DIST, '_astro')).filter((x) => x.endsWith('.css'))) {
+  const css = readFileSync(join(DIST, '_astro', f), 'utf8');
+  if (/url\(['"]?(https?:)?\/\/|@import/.test(css)) errors.push(`${f}: external resource in CSS`);
+  if (css.length > 24 * 1024) errors.push(`${f}: ${css.length} bytes of CSS`);
+}
+for (const f of ['robots.txt', 'site.webmanifest', 'favicon-48.png', 'og/default.png', 'llms.txt', 'llms-full.txt', 'data/moon.json', 'data/changelog.json', 'feed.xml', 'sitemap-index.xml', 'x/plan.json', '_redirects', 'favicon.svg']) if (!existsSync(join(DIST, f))) errors.push(`missing ${f}`);
 console.log(`${files.length} pages checked`);
 if (errors.length) { console.log(errors.join('\n')); process.exit(1); }
 console.log('QA passed');

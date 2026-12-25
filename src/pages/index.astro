@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Offer from '../components/Offer.astro';
+import Shot from '../components/Shot.astro';
 import { site, facts, mk, changelog, keptPct, pct, usd, fmtDate, readings } from '../lib/site.js';
 
 const title = 'Moon.com fees, bonus, countries and rules, checked daily | AffOnMoon';
@@ -12,6 +13,14 @@ const rows = [
 ];
 const cols = [1, 3, 4, 6]; // 0.10%, 0.50%, 1%, 5%
 const latest = [...changelog].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
+const start = [
+  ['/bonus/', 'What the first-deposit bonus gives, and what unlocks it'],
+  ['/fees/', 'What Moon takes from a winning bet'],
+  ['/countries/', 'Whether Moon accepts your country'],
+  ['/kyc/', 'Which documents Moon asks for, and when'],
+  ['/calculator/', 'What your own bet would pay after fees'],
+  ['/review/', 'Who runs Moon.com, and whether it is legit'],
+];
 const guides = [
   ['/bonus/', 'The deposit bonus', '100% up to $500, and the profit target that unlocks it'],
   ['/fees/', 'Fees on every market', 'Opening fee, performance fee, holding fee, measured'],
@@ -33,13 +42,13 @@ const guides = [
 ];
 ---
 
-<Base title={title} description={description} path="/">
+<Base title={title} description={description} path="/" bar>
   <h1>Moon.com, checked every day against its own pages</h1>
   <p class="lede">
     Fees read off Moon's calculator on all {facts.counts.markets} markets. The {facts.counts.prohibited} barred countries. The bonus conditions. The identity rules. Each figure is dated, names its source, and is logged when Moon changes it.
   </p>
 
-  <div class="table-scroll">
+  <div class="table-scroll" tabindex="0" role="group" aria-label="Table">
     <table>
       <caption>What a winning $100 bet at 1000x keeps of its raw gain, after Moon's performance fee. Read in Moon's calculator on {readings}.</caption>
       <thead>
@@ -51,7 +60,7 @@ const guides = [
       <tbody>
         {
           rows.map(([label, cv]) => (
-            <tr>
+            <tr class={cv === 'A' ? 'hl' : undefined}>
               <th scope="row">{label}</th>
               {cols.map((i) => <td class="num">{pct(keptPct(cv, i))}</td>)}
             </tr>
@@ -64,16 +73,14 @@ const guides = [
     A 0.10% move is the whole distance between entry and bust at 1000x. On Bitcoin that win has a raw gain of $100 and pays {usd(mk.curves.A.pnl[1])}. <a href="/fees/">All 49 markets and how we read them</a>.
   </p>
 
+  <Shot kind="screen" />
+
   <Offer />
 
-  <dl class="figures">
-    <div><dt>Markets</dt><dd>{facts.counts.markets}<small>crypto, stocks, indices, metals, oil, forex</small></dd></div>
-    <div><dt>Top leverage</dt><dd>1000x<small>bust after a 0.1% move</small></dd></div>
-    <div><dt>Opening fee</dt><dd>1%<small>of the wager, not the position</small></dd></div>
-    <div><dt>Barred jurisdictions</dt><dd>{facts.counts.prohibited}<small>US, UK, France, Germany among them</small></dd></div>
-    <div><dt>Identity documents</dt><dd>Before deposit<small>sent before a deposit, approved before a withdrawal</small></dd></div>
-    <div><dt>Rakeback</dt><dd>3.5%<small>of the fees you pay</small></dd></div>
-  </dl>
+  <h2>Start here</h2>
+  <ul class="start">
+    {start.map(([href, t]) => <li><a href={href}>{t}</a></li>)}
+  </ul>
 
   <h2>Latest changes at Moon</h2>
   <ul class="log">
@@ -90,6 +97,16 @@ const guides = [
     }
   </ul>
   <p><a href="/changelog/">The full change log</a></p>
+
+  <h2>Moon.com in six figures</h2>
+  <dl class="figures">
+    <div><dt>Markets</dt><dd>{facts.counts.markets}<small>crypto, stocks, indices, metals, oil, forex</small></dd></div>
+    <div><dt>Top leverage</dt><dd>1000x<small>bust after a 0.1% move</small></dd></div>
+    <div><dt>Opening fee</dt><dd>1%<small>of the wager, not the position</small></dd></div>
+    <div><dt>Barred jurisdictions</dt><dd>{facts.counts.prohibited}<small>US, UK, France, Germany among them</small></dd></div>
+    <div><dt>Identity documents</dt><dd>Before deposit<small>sent before a deposit, approved before a withdrawal</small></dd></div>
+    <div><dt>Rakeback</dt><dd>3.5%<small>of the fees you pay</small></dd></div>
+  </dl>
 
   <h2>Everything we have checked</h2>
   <ul class="toc">

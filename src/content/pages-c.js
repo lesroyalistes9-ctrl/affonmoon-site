@@ -9,12 +9,18 @@ export default [
     description: 'Moon.com and Papertrade both offer 1000x. Papertrade keeps more of a win and asks no documents; Moon busts twice as far away and lists 49 markets. Side by side.',
     lede: 'Both let you take 1000x on Bitcoin. Papertrade keeps more of each win and its documentation mentions no identity check. Moon gives the price twice as much room before a bust, lists 49 markets instead of four, and pays a deposit bonus. Which one suits you depends on which of those you care about.',
     checked: 'Checked 25 December 2026: Moon\'s calculator and pages, Papertrade\'s documentation and app',
+    keyFacts: [
+      "On a 0.10% Bitcoin win, 44.6% of the raw gain is left on Moon and 72.4% on Papertrade.",
+      "At 1000x, Moon busts after a 0.10% move and Papertrade after about 0.052%.",
+      "Moon lists 49 markets, Papertrade 4 in its app.",
+      "Moon asks for documents before the first deposit. Papertrade's docs mention no identity check.",
+    ],
     updated: U,
     offer: 'bottom',
     sections: [
       {
         h2: 'Side by side',
-        html: `<div class="table-scroll"><table>
+        html: `<div class="table-scroll words"><table>
 <thead><tr><th></th><th>Moon.com</th><th>Papertrade</th></tr></thead>
 <tbody>
 <tr><th scope="row">What it is</th><td>Bets against the house, under a gaming licence</td><td>Synthetic perpetuals on HyperEVM against a liquidity pool</td></tr>
@@ -36,11 +42,11 @@ export default [
 <caption>Share of the raw gain (stake x leverage x move) left after each product's charges on the win.</caption>
 <thead><tr><th>Price move in your favour</th><th class="num">Moon.com</th><th class="num">Papertrade</th></tr></thead>
 <tbody>
-<tr><th scope="row">0.10%</th><td class="num">44.6%</td><td class="num">72.4%</td></tr>
-<tr><th scope="row">0.50%</th><td class="num">68.0%</td><td class="num">84.6%</td></tr>
-<tr><th scope="row">1.00%</th><td class="num">74.3%</td><td class="num">86.4%</td></tr>
-<tr><th scope="row">2.00%</th><td class="num">78.5%</td><td class="num">87.3%</td></tr>
-<tr><th scope="row">5.00%</th><td class="num">81.8%</td><td class="num">87.8%</td></tr>
+<tr><th scope="row">0.10%</th><td class="num hl">44.6%</td><td class="num">72.4%</td></tr>
+<tr><th scope="row">0.50%</th><td class="num hl">68.0%</td><td class="num">84.6%</td></tr>
+<tr><th scope="row">1.00%</th><td class="num hl">74.3%</td><td class="num">86.4%</td></tr>
+<tr><th scope="row">2.00%</th><td class="num hl">78.5%</td><td class="num">87.3%</td></tr>
+<tr><th scope="row">5.00%</th><td class="num hl">81.8%</td><td class="num">87.8%</td></tr>
 </tbody></table></div>
 <p>Moon's column is read from its fee calculator. Papertrade's is computed from the formula in its documentation, including the win fee. Moon's figures leave out its 1% opening fee, which is charged on the wager whatever happens.</p>`,
       },
@@ -63,17 +69,23 @@ export default [
   },
   {
     slug: 'partners',
-    title: 'Moon.com affiliate deal: 25% of NGR for life with AffOnMoon',
+    title: "Moon.com affiliate program: 25% of NGR for life with AffOnMoon",
     h1: 'Promote Moon.com at 25% of NGR, for life',
-    description: 'Moon.com pays affiliates 10% by default. Creators who join through the AffOnMoon desk get 25% of net gaming revenue for life, and a deposit bonus for their players.',
+    description: "Moon.com affiliate program: 10% by default. Creators who join through the AffOnMoon desk get 25% of NGR (net gaming revenue) for life, and a bonus for their players.",
     lede: 'Moon\'s public affiliate page pays 10% by default. Creators who come through our desk get 25% of the net gaming revenue of the players they bring, for as long as those players bet. Their audience gets the first-deposit bonus. We pay nothing upfront: it is all performance, with no ceiling.',
     checked: 'Moon\'s public rate checked 25 December 2026 on its affiliate page',
+    keyFacts: [
+      "Creators who join through our desk get 25% of net gaming revenue, for life.",
+      "Moon's public affiliate page pays 10% by default.",
+      "Your players get a 100% first-deposit bonus up to $500 and 3.5% rakeback.",
+      "Nothing is paid upfront, and there is no cap.",
+    ],
     updated: U,
     offer: false,
     sections: [
       {
         h2: 'Default link or our desk',
-        html: `<div class="table-scroll"><table>
+        html: `<div class="table-scroll words"><table>
 <thead><tr><th></th><th>Moon's public programme</th><th>Through AffOnMoon</th></tr></thead>
 <tbody>
 <tr><th scope="row">Your rate</th><td>10% of your referrals' theoretical profit</td><td>25% of their net gaming revenue</td></tr>
@@ -121,6 +133,12 @@ export default [
     h1: 'About AffOnMoon',
     description: 'AffOnMoon is an independent Moon.com partner desk. How we read Moon\'s pages and calculator, how often, how we handle errors, and how we are paid.',
     lede: 'AffOnMoon is an independent partner desk for Moon.com, run by Raphael, a Moon partner since August 2026. We are not Moon and we do not speak for it. We earn a commission when someone signs up through our link, and we would rather they sign up knowing exactly what they are getting.',
+    keyFacts: [
+      "We are an independent partner desk, not Moon.",
+      "A script compares Moon's public pages every day with the previous day.",
+      "Every figure has a source, listed on its page.",
+      "Moon pays us a commission when someone signs up through our link.",
+    ],
     updated: U,
     offer: false,
     sections: [
@@ -151,6 +169,12 @@ export default [
     description: 'Moon.com has loss and wager limits, breaks from 24 hours to 3 months and self-exclusion from 6 months to indefinite. How they work and where to get help.',
     lede: 'Leveraged bets resolve in seconds, which makes it easy to lose more than you planned. Moon has tools to slow that down. Set them before you need them.',
     checked: 'Checked 25 December 2026 against Moon\'s responsible play guide and terms',
+    keyFacts: [
+      "Loss and wager limits can be daily, weekly or monthly.",
+      "Breaks from 24 hours to 3 months are available.",
+      "Self-exclusion runs from 6 months to indefinite and cannot be reversed during the period.",
+      "The tools sit under Account, Responsible Gaming.",
+    ],
     updated: U,
     offer: false,
     sections: [
@@ -188,6 +212,11 @@ export default [
     h1: 'Legal',
     description: 'Terms of use and privacy notice of affonmoon.com, an independent Moon.com partner site. No cookies, no analytics scripts, affiliate links disclosed.',
     lede: 'Short version: this is an information site with affiliate links, for adults in places where Moon.com accepts customers. It sets no cookies and runs no analytics scripts.',
+    keyFacts: [
+      "This is an independent information site with affiliate links, for adults.",
+      "It sets no cookies and runs no analytics scripts.",
+      "Figures are read on the dates shown. Check them on Moon before you bet.",
+    ],
     updated: U,
     offer: false,
     noindex: false,

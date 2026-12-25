@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.2.1",
+    "@fontsource-variable/bricolage-grotesque": "^6.0.0",
     "@fontsource-variable/hanken-grotesk": "^5.1.0",
     "@fontsource-variable/newsreader": "^5.1.0",
     "astro": "^5.0.0"

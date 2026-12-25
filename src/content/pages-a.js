@@ -4,11 +4,27 @@ const U = '2026-12-25';
 export default [
   {
     slug: 'bonus',
-    title: 'Moon.com deposit bonus: 100% up to $500, how it unlocks',
+    video: {
+      slug: 'bonus',
+      title: 'Moon.com deposit bonus: the rules to read before you deposit',
+      description: 'The Moon.com deposit bonus matches a first deposit of $1 to $500, but it locks your own money too: this video goes through the profit target, the bet limit and the fees with a $100 example. AffOnMoon is an independent affiliate of Moon.com; adults only, and only where Moon.com accepts customers.',
+      duration: 'PT1M22S',
+      uploaded: '2026-12-26T03:30:00+07:00',
+      caption: 'The rules in 82 seconds, with a $100 example. Not covered in the video: the wagering clause in section 10.2 of Moon\'s terms, explained below.',
+    },
+    title: "Moon.com deposit bonus and bonus code: 100% up to $500, rules",
     h1: 'Moon.com deposit bonus: 100% on your first deposit, up to $500',
-    description: "Moon.com's first-deposit bonus: 100% on $1 to $500, unlocked at 1.5x profit, max bet 25% of the deposit, RNG coins blocked. Conditions checked on Moon's pages.",
+    description: "Moon.com first-deposit bonus and bonus code: 100% on $1 to $500, unlocked at 1.5x profit, max bet 25% of deposit, RNG coins blocked. Rules checked on Moon's pages.",
     lede: 'Sign up through a partner link that carries the offer, deposit between $1 and $500, and Moon adds the same amount as a bonus. Your deposit and the bonus stay locked until your profit reaches 1.5 times the deposit. Lose both first and nothing is left.',
     checked: 'Checked 25 December 2026 against the partner terms and the text of Moon\'s own interface',
+    bar: true,
+    keyFacts: [
+      "The bonus is 100% of a first deposit of $1 to $500.",
+      "Your balance unlocks when your profit reaches 1.5 times the deposit.",
+      "The largest bet while the bonus is active is 25% of the deposit.",
+      "Your own deposit is locked too until the target is met.",
+      "Orbit and Titan, the two RNG coins, are blocked meanwhile.",
+    ],
     updated: U,
     offer: 'top',
     sections: [
@@ -80,17 +96,33 @@ export default [
   },
   {
     slug: 'promo-code',
-    title: 'Moon.com promo code AFFONMOON: what it gives and how to use it',
+    video: {
+      slug: 'promo-code',
+      title: 'Moon.com promo code: where the code goes and what it changes',
+      description: 'Moon.com uses two kinds of code, an affiliate code and an offer code: this video shows where each one goes, the 24-hour limit, and what they do and do not change. AffOnMoon is an independent affiliate of Moon.com; adults only, and only where Moon.com accepts customers.',
+      duration: 'PT1M27S',
+      uploaded: '2026-12-26T03:30:00+07:00',
+      caption: 'Where each code goes and what it changes, in 87 seconds.',
+    },
+    title: "Moon.com promo code and referral code: AFFONMOON, how to add it",
     h1: 'Moon.com promo code: what a code gives you and how to add one',
-    description: 'Moon.com has affiliate codes and offer codes. Ours (AFFONMOON, offer affonmoon) attaches a 100% first-deposit bonus up to $500 and 3.5% rakeback. How to add it.',
+    description: "Moon.com promo code and referral code: AFFONMOON with offer affonmoon attaches a 100% first-deposit bonus up to $500 and 3.5% rakeback. How to add it.",
     lede: 'Moon uses two kinds of code. An affiliate code tells Moon who sent you and normally switches on rakeback. An offer code attaches a welcome offer. Our link carries both: affiliate code AFFONMOON and offer code affonmoon.',
     checked: 'Checked 25 December 2026 against Moon\'s help centre and interface text',
+    bar: true,
+    keyFacts: [
+      "Our link carries both codes: affiliate code AFFONMOON and offer code affonmoon.",
+      "The offer code attaches a 100% first-deposit bonus up to $500, unlocked at a profit of 1.5 times the deposit.",
+      "The affiliate code switches on rakeback: 3.5% of the fees you pay.",
+      "A code can only be added during the first 24 hours after registration.",
+      "A code does not lower Moon's fees.",
+    ],
     updated: U,
     offer: 'top',
     sections: [
       {
         h2: 'What you get with the code',
-        html: `<div class="table-scroll"><table>
+        html: `<div class="table-scroll words"><table>
 <thead><tr><th>Benefit</th><th>Detail</th><th>Where it is stated</th></tr></thead>
 <tbody>
 <tr><th scope="row">First-deposit bonus</th><td>100% on $1 to $500, unlocked at a profit of 1.5 times the deposit</td><td>Partner terms, 16 December 2026</td></tr>
@@ -117,6 +149,8 @@ export default [
       { q: 'Can I add a Moon.com code after signing up?', a: 'Only during the first 24 hours after registration, under Account, Profile, Offers, according to Moon\'s interface text. After that the option disappears.' },
       { q: 'Is there a Moon.com code for existing users?', a: 'No public one that we found. An account can be linked to one code or affiliate only. Existing users reach rakeback through VIP Bronze or by asking support.' },
       { q: 'Does using a code cost me anything?', a: 'No. Moon pays the partner from its own revenue. Your fees are the same with or without a code.' },
+      { q: "Is there a Moon.com referral code?", a: "Yes. What other sites call a referral code is the affiliate code on Moon. Ours is AFFONMOON. It normally switches on rakeback, 3.5% of the fees you pay. The deposit bonus comes from the offer code, affonmoon. Our link carries both." },
+      { q: "Where do I enter a code on Moon.com?", a: "Under Account, Profile, Offers, during the first 24 hours after registration, according to Moon's interface text. If you register through our link there is nothing to type." },
     ],
     sources: ['help-rakeback', 'vip', 'ui', 'partner-post', 'aff-how'],
   },
@@ -127,6 +161,13 @@ export default [
     description: 'Moon.com leverage runs from 1x to 1000x on all 49 markets. Bust distance at each level, the 8-hour holding fee, minimum bet and max profit per market.',
     lede: 'Leverage on Moon runs from 1x to 1000x on every one of its 49 markets. The rule is simple: your bet is closed when the loss equals your wager. That happens after a move of 100% divided by your leverage. At 1000x it is 0.1%.',
     checked: 'Checked 25 December 2026 in Moon\'s bet panel and help centre',
+    keyFacts: [
+      "Leverage runs from 1x to 1000x on all 49 markets.",
+      "At 1000x, a 0.1% move busts the bet. At 100x, it takes 1%.",
+      "The loss never exceeds the wager. The opening fee and any holding fees come on top.",
+      "The minimum bet is $1. Max profit per bet goes from $12,500 to $200,000 depending on the market.",
+      "Holding fees can apply to bets open for more than 8 hours.",
+    ],
     updated: U,
     offer: 'bottom',
     sections: [
@@ -180,11 +221,18 @@ export default [
   },
   {
     slug: 'how-it-works',
-    title: 'How Moon.com works: Up or Down bets, fees, bust, tools',
+    title: "How Moon.com works: Bitcoin Up or Down bets at up to 1000x",
     h1: 'How Moon.com works',
-    description: 'Moon.com is a house-banked Up or Down bet on live prices with 1x to 1000x leverage. How a bet opens, closes and busts, what it costs and the tools around it.',
+    description: "How Moon.com works: house-banked Up or Down bets on Bitcoin and other live prices at 1x to 1000x. How a bet opens, closes and busts, what it costs and the tools.",
     lede: 'Moon.com is not a trading venue. You bet against the house on whether a price goes up or down, you choose a wager and a leverage from 1x to 1000x, and you own nothing. The bet stays open until you close it or the price reaches your liquidation level.',
     checked: 'Checked 25 December 2026 against Moon\'s terms, learning centre and help centre',
+    keyFacts: [
+      "You bet Up or Down against the house and never own the asset.",
+      "49 markets, a wager from $1, leverage from 1x to 1000x.",
+      "Opening a bet costs 1% of the wager. Winning bets also pay a performance fee.",
+      "There is no expiry: a bet runs until you close it, it busts, or unpaid holding fees close it.",
+      "Deposits and withdrawals are in crypto only.",
+    ],
     updated: U,
     offer: 'bottom',
     sections: [
@@ -233,6 +281,7 @@ export default [
       { q: 'Is Moon.com crypto only?', a: 'Deposits are crypto only. The markets are wider: stocks such as Apple and NVIDIA, the Nasdaq 100 and S&P 500, gold, silver, oil and two currency pairs.' },
       { q: 'Can I try Moon.com without money?', a: 'Yes. Play Money gives a simulated balance that can be refilled to $100,000 without limit. Moon notes that market conditions there may differ from live.' },
       { q: 'Does Moon.com have limit orders?', a: 'No mention of them in the help centre. Bets open at the current price, and Auto Profit and Auto Loss handle exits.' },
+      { q: "How does a Bitcoin Up or Down bet work on Moon.com?", a: "You choose Bitcoin as the market, a direction, Up or Down, a wager from $1 and a leverage from 1x to 1000x. Before you confirm, Moon shows the opening fee, 1% of the wager, and the liquidation price. The bet runs until you close it, it busts, or unpaid holding fees close it. A winning bet pays a performance fee. The wager is the most you can lose." },
     ],
     sources: ['tos', 'risk', 'learn-how', 'help-start', 'help-firstbet', 'help-fees', 'help-glossary', 'help-playmoney', 'help-datafeed', 'markets', 'ui'],
   },
@@ -243,6 +292,12 @@ export default [
     description: 'Moon.com has no iOS or Android app in the stores. Its help centre says one is in the works and explains how to add the site to your home screen as a web app.',
     lede: 'Moon has no app in the App Store or on Google Play. Its help centre says a native app is being worked on, with no date, and that the site can be installed on a phone as a web app in the meantime.',
     checked: 'Checked 25 December 2026 against Moon\'s help centre',
+    keyFacts: [
+      "Moon has no app in the App Store or on Google Play.",
+      "Its help centre says a native app is being worked on, with no date.",
+      "The site can be added to a phone's home screen as a web app, with the same account, markets and fees.",
+      "A \"Moon.com app\" found in a store is not from Moon.",
+    ],
     updated: U,
     offer: 'bottom',
     sections: [
