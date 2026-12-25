@@ -1,0 +1,57 @@
+{
+ "note": "Offer posts of @AffOnMoon. They carry the affiliate link, the codes or the creator deal, so they are written in X's own composer with the Paid Partnership disclosure on, and scheduled there for 20:00 Bangkok (13:00 UTC) on their date. The daily post skips those dates. Cards not used yet: offer-bonus, offer-codes.",
+ "time": "13:00 UTC",
+ "posts": [
+  {
+   "id": "pinned",
+   "date": "2026-12-26",
+   "card": "offer-pinned",
+   "pin": true,
+   "text": "What this account is for.\n\nBetting on Moon: our link adds a 100% bonus to a first deposit of $1 to $500, and 3.5% rakeback.\nmoon.com/?c=AFFONMOON&offer=affonmoon\n\nPromoting Moon: 25% of net gaming revenue for life, nothing upfront. DM us.\n\nFees, rules, closed countries: affonmoon.com",
+   "url": "https://x.com/AffOnMoon/status/2136577151071826083",
+   "state": "published and pinned on 26 December 2026"
+  },
+  {
+   "id": "video-bonus",
+   "date": "2026-12-27",
+   "video": "/video/bonus.mp4",
+   "text": "Before you take a first-deposit bonus on Moon, look at what it locks.\n\nYour own deposit is locked with the bonus until the profit target is met, and the largest bet is capped meanwhile.\n\n82 seconds, with a $100 example. Written version: affonmoon.com/bonus/",
+   "state": "scheduled in X"
+  },
+  {
+   "id": "video-codes",
+   "date": "2026-12-29",
+   "video": "/video/promo-code.mp4",
+   "text": "Moon uses two codes and they do different jobs.\n\nOne tells Moon who sent you. The other attaches the welcome offer.\n\nOurs are AFFONMOON and affonmoon.\n\nAlready signed up? Account, Profile, Offers, in the first 24 hours.\n\n87 seconds on where each one goes: affonmoon.com/promo-code/",
+   "state": "scheduled in X"
+  },
+  {
+   "id": "example",
+   "date": "2027-01-02",
+   "card": "offer-example",
+   "text": "Deposit $100 through our link and the Moon balance shows $200.\n\nThe conditions, before you decide:\nNothing can be withdrawn until profit reaches $150.\nNo single bet above $25 until then.\nLose both first and nothing is left.\n\nmoon.com/?c=AFFONMOON&offer=affonmoon",
+   "state": "scheduled in X"
+  },
+  {
+   "id": "steps",
+   "date": "2027-01-09",
+   "card": "offer-steps",
+   "text": "Signing up on Moon with the first-deposit bonus, in order:\n\n1. Check your country. Moon closes 42 jurisdictions.\n2. Open our link. It carries both codes.\n3. Send your ID before the first deposit.\n4. Deposit $1 to $500. Moon adds the same amount.\n\nmoon.com/?c=AFFONMOON&offer=affonmoon",
+   "state": "scheduled in X"
+  },
+  {
+   "id": "rakeback",
+   "date": "2027-01-16",
+   "card": "offer-rakeback",
+   "text": "Rakeback on Moon returns 3.5% of the fees you pay, on winning and on losing bets.\n\nWith a partner link it normally runs from the start. Without one it starts at Bronze VIP, $10K wagered.\n\nOur link: moon.com/?c=AFFONMOON&offer=affonmoon",
+   "state": "scheduled in X"
+  },
+  {
+   "id": "creators",
+   "date": "2027-01-23",
+   "card": "offer-creators",
+   "text": "Moon's public affiliate page pays 10% by default.\n\nThrough our desk a creator gets 25% of net gaming revenue, for life. Nothing upfront, no cap. Your players get a 100% first-deposit bonus up to $500.\n\nDM us, or Telegram: t.me/AffOnMoon\naffonmoon.com/partners/",
+   "state": "scheduled in X"
+  }
+ ]
+}

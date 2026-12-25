@@ -80,3 +80,27 @@ Motion
 
 Voice
 - Plain verbs, sentence case, the fact first. "Bet", never "trade" or "invest". No promise of gain.
+
+## X posts (@AffOnMoon), added 26 December 2026
+
+The account has one job: make a reader trust the desk enough to open the profile, where the banner, the bio and
+the pinned post carry the offer and the link. Two kinds of post, two kinds of card, never mixed.
+
+1. **Fact posts (white cards).** One fact from the site, its source and date in the footer, the page address at the
+   bottom right. No offer, no "link in bio", no amber. Series name at the top right: Fees, Markets (or the market
+   class), Rules, How it works. The signature device is the split bar: the violet part is what a win keeps, the
+   grey part is Moon's fee. Posted every day at 20:00 Bangkok by the scheduled task, through Buffer, with the page
+   link in a reply under the post.
+2. **Offer posts (ink cards).** The bonus, the codes, rakeback, the creator deal. The only cards with the amber
+   button. X's Paid Partnerships Policy requires its "Paid Partnership" disclosure on posts that earn a commission
+   through affiliate links or codes (https://help.x.com/en/rules-and-policies/paid-partnerships-policy), and Buffer
+   cannot set it. So these are written in X's own composer with Content Disclosures > Paid Partnership on, and
+   scheduled there. Their words and dates are in `src/data/x-offer-posts.json`; the daily post skips those dates.
+
+Rules for both: 1080 x 1350 px (4:5, shown whole in the timeline), the site's two type families, no em dashes,
+no emoji, "bet" never "trade", no winnings promised, nothing about a VPN, no big-win screenshots. In the post text
+write "Moon", not "Moon.com": X turns the bare domain into a link that does not carry the code.
+
+Cards are drawn by `node scripts/xcards.mjs` from `src/lib/xcards.js` into `public/x/cards/`. The file name ends
+with a hash of the card's words, and `/x/plan.json` only names a card whose file exists, so a card whose figures
+have changed is never posted: draw it again, commit, deploy.
