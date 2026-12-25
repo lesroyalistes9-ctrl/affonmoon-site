@@ -1,3 +1,11 @@
+# Link to Moon: visitors from the jurisdictions named in section 3.2 of Moon's terms
+# are sent to the country page instead. (When the site is built from Git, the edge
+# function netlify/edge-functions/go.js answers first and also covers Ontario.)
+/go/moon/    /countries/?from=link                              302!  Country=af,at,au,be,ky,co,hr,cu,cw,cz,cy,cd,dk,fr,de,gr,ir,iq,il,it,lr,ly,lt,mt,mx,nl,kp,pe,pl,pt,rs,sk,za,ss,es,sd,sy,se,gb,us,zw
+/go/moon     /countries/?from=link                              302!  Country=af,at,au,be,ky,co,hr,cu,cw,cz,cy,cd,dk,fr,de,gr,ir,iq,il,it,lr,ly,lt,mt,mx,nl,kp,pe,pl,pt,rs,sk,za,ss,es,sd,sy,se,gb,us,zw
+/go/moon/    https://moon.com/?c=AFFONMOON&offer=affonmoon      302!
+/go/moon     https://moon.com/?c=AFFONMOON&offer=affonmoon      302!
+
 # Old affonmoon.com (v1, 2026) addresses
 /affiliates        /partners/        301
 /affiliates/*      /partners/        301
@@ -15,11 +23,11 @@
 /terms/            /legal/           301
 /privacy           /legal/           301
 /privacy/          /legal/           301
-/glossary/*        /glossary/        301
+/glossary/opening-fee    /glossary/#opening-fee    301
+/glossary/:term          /glossary/                301
 /l                 /bonus/           301
 /l/*               /bonus/           301
 /go                /bonus/           301
 /go/               /bonus/           301
-/go/moon           /go/moon/         301
 /disclosure        /about/           301
 /disclosure/       /about/           301
