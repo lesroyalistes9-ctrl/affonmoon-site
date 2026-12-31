@@ -1,5 +1,14 @@
 [
   {
+    "id": "auto-2026-12-31-help-17429337",
+    "date": "2026-12-31",
+    "kind": "detected",
+    "title": "Moon changed its help article \"help article\"",
+    "body": "The text of this page differs from our reading of 2026-12-30: 1 line(s) new or reworded, 1 gone. New text begins: \"Updated over 4 weeks ago\"",
+    "link": "/changelog/",
+    "url": "https://help.moon.com/en/articles/17429337-does-moon-have-a-mobile-app"
+  },
+  {
     "id": "2026-12-25-fee-readings",
     "date": "2026-12-25",
     "kind": "reading",
